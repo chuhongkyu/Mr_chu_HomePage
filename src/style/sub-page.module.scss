@@ -374,14 +374,38 @@ $modal-top-nav-z-index: 9;
        * 검은 바탕은 투명 png 때문이다. 흰 로고가 밝은 카드 위에서 사라진다.
        * 불투명 jpg 는 바탕이 안 보이고 테두리만 남는다.
        */
-      // 링크도 본문과 같은 색이다. 전역 리셋이 없어서 두면 파란 밑줄이 뜬다.
-      .career-link {
+      // 새 창으로 열리는 링크. 끝의 꺾쇠가 링크라는 표시라 밑줄은 hover 에만.
+      // 전역 리셋이 없어서 색을 안 잡으면 파란 밑줄이 뜬다.
+      .out-link {
+        // 이름 칸의 <p> 를 감싸는 곳이 있다. 블록을 품어도 꺾쇠가 줄바꿈되지
+        // 않고 글 바로 옆에 붙게 flex 로 둔다.
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
         color: inherit;
         text-decoration: none;
 
         &:hover {
           text-decoration: underline;
+
+          .out-mark {
+            translate: 2px 0;
+          }
         }
+
+        // 마우스로 눌러 새 창이 열린 뒤 돌아오면 테두리가 남는다. 키보드로
+        // 옮겨 다닐 때의 테두리(:focus-visible)는 남긴다.
+        &:focus:not(:focus-visible) {
+          outline: none;
+        }
+      }
+
+      .out-mark {
+        flex: none;
+        width: 9px;
+        height: 9px;
+        color: $color-gray-400;
+        transition: translate 0.15s ease;
       }
 
       .career-logo {

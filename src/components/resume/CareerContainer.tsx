@@ -1,7 +1,9 @@
 "use client";
+import { ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 
+import ChevronRightIcon from "@/components/common/icons/ChevronRightIcon";
 import { resumeWrapperVariants } from "@/components/common/page/container/AnimatedVariants";
 import ProfileItem from "@/components/resume/ProfileItem";
 
@@ -55,7 +57,16 @@ const JOBS: Career[] = [
   },
 ];
 
+// 최신이 위다. 맨 위 줄이 지금 무엇을 하는지 말해야 한다.
 const EXPERIENCES: Career[] = [
+  {
+    name: "우리말 추측하기",
+    role: "IOS, Android 1인 개발",
+    since: "2026.10.03 ~",
+    logo: "/assets/img/resume/wordgame_icon.png",
+    fill: true,
+    href: "https://urimal.site/",
+  },
   {
     name: "패스트 캠퍼스",
     role: "R3F 강사",
@@ -71,14 +82,25 @@ const EXPERIENCES: Career[] = [
     logo: "/assets/img/resume/stickerslime_icon.png",
     fill: true,
   },
-  {
-    name: "우리말 추측하기",
-    role: "IOS, Android 1인 개발",
-    since: "2026.10.03 ~",
-    logo: "/assets/img/resume/wordgame_icon.png",
-    fill: true,
-  },
 ];
+
+/**
+ * 새 창으로 열리는 링크. 끝의 꺾쇠가 "누르면 간다" 를 말한다.
+ *
+ * 밑줄만으로는 링크인지 안 읽힌다 — 이 페이지는 글자 대부분이 같은 색이라
+ * 밑줄 친 이름이 강조인지 링크인지 구분이 안 된다.
+ */
+const OutLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a
+    className={styles["out-link"]}
+    href={href}
+    target="_blank"
+    rel="noreferrer noopener"
+  >
+    {children}
+    <ChevronRightIcon className={styles["out-mark"]} />
+  </a>
+);
 
 /** 로고 · 이름 · 직무 · 기간 한 줄. Jobs 와 Experience 가 같은 꼴이다. */
 const CareerRow = ({ name, role, since, logo, href, fill }: Career) => (
@@ -92,18 +114,7 @@ const CareerRow = ({ name, role, since, logo, href, fill }: Career) => (
     />
     <div className={styles["career-body"]}>
       <p>
-        {href ? (
-          <a
-            className={styles["career-link"]}
-            href={href}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            {name}
-          </a>
-        ) : (
-          name
-        )}
+        {href ? <OutLink href={href}>{name}</OutLink> : name}
         <span className={styles["career-role"]}>{role}</span>
       </p>
       <p className={styles["career-since"]}>{since}</p>
@@ -156,35 +167,23 @@ const CareerContainer = () => {
         column="1 / -1"
       >
         <li>
-          <a
-            href="https://www.daangn.com/kr/group/%EB%8B%B9%EA%B7%BC%EC%9D%B4%EB%84%A4-%EC%9C%A0%EC%A0%80-%EB%AA%A8%EC%97%AC%EB%9D%BC-1d9k92dxan78/"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.daangn.com/kr/group/%EB%8B%B9%EA%B7%BC%EC%9D%B4%EB%84%A4-%EC%9C%A0%EC%A0%80-%EB%AA%A8%EC%97%AC%EB%9D%BC-1d9k92dxan78/">
             <p>당근이네</p>
-          </a>
+          </OutLink>
           <p>당근 마켓</p>
         </li>
         <hr />
         <li>
-          <a
-            href="https://genaimo.ailive.world/"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://genaimo.ailive.world/">
             <p>Genaimo - 젠아이모</p>
-          </a>
+          </OutLink>
           <p>아이리브</p>
         </li>
         {/* 끊음음 */}
         <hr />
 
         <li>
-          <a
-            href="https://www.samsungactive.co.kr/main.do"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.samsungactive.co.kr/main.do">
             <p
               data-tip="React.js"
               data-text-color="white"
@@ -192,7 +191,7 @@ const CareerContainer = () => {
             >
               삼성액티브자산운용
             </p>
-          </a>
+          </OutLink>
           <p>더즈 인터랙티브</p>
         </li>
         <li>
@@ -206,11 +205,7 @@ const CareerContainer = () => {
           <p>더즈 인터랙티브</p>
         </li>
         <li>
-          <a
-            href="https://www.jungkwanjang.co.kr/"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.jungkwanjang.co.kr/">
             <p
               data-tip="JSP"
               data-text-color="black"
@@ -218,15 +213,11 @@ const CareerContainer = () => {
             >
               정관장 kgc 리브랜딩
             </p>
-          </a>
+          </OutLink>
           <p>더즈 인터랙티브</p>
         </li>
         <li>
-          <a
-            href="https://www.lotteshopping.com/main"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.lotteshopping.com/main">
             <p
               data-tip="JS"
               data-text-color="black"
@@ -234,7 +225,7 @@ const CareerContainer = () => {
             >
               롯데백화점 리뉴얼 (웹,앱)
             </p>
-          </a>
+          </OutLink>
           <p>더즈 인터랙티브</p>
         </li>
         <li>
@@ -257,20 +248,12 @@ const CareerContainer = () => {
           >
             마포구 예쁜 카페 10선
           </p>
-          <a
-            target="_blank"
-            href="https://chuhongkyu.github.io/Cafe_HomePage/"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://chuhongkyu.github.io/Cafe_HomePage/">
             <p>마포구청</p>
-          </a>
+          </OutLink>
         </li>
         <li>
-          <a
-            target="_blank"
-            href="https://chuhongkyu.github.io/mapoCharacter/"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://chuhongkyu.github.io/mapoCharacter/">
             <p
               data-tip="리액트"
               data-text-color="white"
@@ -278,15 +261,11 @@ const CareerContainer = () => {
             >
               마포 버디즈 소개 홈페이지
             </p>
-          </a>
+          </OutLink>
           <p>마포구청</p>
         </li>
         <li>
-          <a
-            target="_blank"
-            href="https://mapo-project.github.io/SecondLife-frontend/"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://mapo-project.github.io/SecondLife-frontend/">
             <p
               data-tip="리액트"
               data-text-color="white"
@@ -294,7 +273,7 @@ const CareerContainer = () => {
             >
               세컨드 라이프(헌 옷 수거 플랫폼)
             </p>
-          </a>
+          </OutLink>
           <p>마포구청</p>
         </li>
       </ProfileItem>
