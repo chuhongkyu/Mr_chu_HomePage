@@ -233,9 +233,6 @@ $modal-top-nav-z-index: 9;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition:
-      box-shadow 0.2s ease,
-      transform 0.2s ease;
 
     &::before {
       content: "";
@@ -375,6 +372,7 @@ $modal-top-nav-z-index: 9;
        * 불투명 jpg 는 바탕이 안 보이고 테두리만 남는다.
        */
       // 새 창으로 열리는 링크. 끝의 꺾쇠가 링크라는 표시라 밑줄은 hover 에만.
+      // hover 에 움직임은 넣지 않는다 — 이력서는 읽는 페이지라 들썩이면 거슬린다.
       // 전역 리셋이 없어서 색을 안 잡으면 파란 밑줄이 뜬다.
       .out-link {
         // 이름 칸의 <p> 를 감싸는 곳이 있다. 블록을 품어도 꺾쇠가 줄바꿈되지
@@ -387,10 +385,6 @@ $modal-top-nav-z-index: 9;
 
         &:hover {
           text-decoration: underline;
-
-          .out-mark {
-            translate: 2px 0;
-          }
         }
 
         // 마우스로 눌러 새 창이 열린 뒤 돌아오면 테두리가 남는다. 키보드로
@@ -405,7 +399,6 @@ $modal-top-nav-z-index: 9;
         width: 9px;
         height: 9px;
         color: $color-gray-400;
-        transition: translate 0.15s ease;
       }
 
       .career-logo {
