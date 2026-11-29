@@ -24,6 +24,12 @@
   @include glass-raised;
 
   animation: nav-rise 0.35s ease-out 0.25s both;
+
+  // 누를 때 모바일 브라우저가 칠하는 파란 상자를 끈다. 손잡이를 끌다
+  // 눈금의 로고 그림이 선택돼 파랗게 덮이는 것도 같이 막는다.
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 @keyframes nav-rise {
