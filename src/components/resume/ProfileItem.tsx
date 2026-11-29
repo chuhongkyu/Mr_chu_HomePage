@@ -30,7 +30,6 @@ function ProfileItem({
       className={styles["item-wrapper"]}
       variants={itemVariants}
       style={{ gridColumn: column, gridRow: row }}
-      whileHover={{ y: -3 }}
     >
       {/* 아래 선은 제목과 부제를 함께 받쳐야 한다. h3 에 걸면 둘 사이로
           선이 끼어든다. */}

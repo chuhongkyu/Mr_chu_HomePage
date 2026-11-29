@@ -1,7 +1,9 @@
 "use client";
+import { ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 
+import ChevronRightIcon from "@/components/common/icons/ChevronRightIcon";
 import { resumeWrapperVariants } from "@/components/common/page/container/AnimatedVariants";
 import ProfileItem from "@/components/resume/ProfileItem";
 
@@ -57,12 +59,20 @@ const JOBS: Career[] = [
 
 const EXPERIENCES: Career[] = [
   {
+    name: "우리말 추측하기",
+    role: "IOS, Android 1인 개발",
+    since: "2026.10.03 ~",
+    logo: "/assets/img/resume/wordgame_icon.png",
+    fill: true,
+    href: "https://urimal.site/",
+  },
+  {
     name: "패스트 캠퍼스",
     role: "R3F 강사",
-    since: "2023.10 ~",
+    since: "2023.10 ~ 2026.08",
     logo: "/assets/img/resume/fastcampus_icon.png",
     fill: true,
-    href: "https://fastcampus.co.kr/dev_online_3dinteractive",
+    href: "https://fastcampus.co.kr/story_article_interactive",
   },
   {
     name: "Sticker Slime",
@@ -71,14 +81,41 @@ const EXPERIENCES: Career[] = [
     logo: "/assets/img/resume/stickerslime_icon.png",
     fill: true,
   },
+];
+
+const TOOLS = [
   {
-    name: "우리말 추측하기",
-    role: "IOS, Android 1인 개발",
-    since: "2026.10.03 ~",
-    logo: "/assets/img/resume/wordgame_icon.png",
-    fill: true,
+    group: "Frontend",
+    items: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Remix",
+      "GraphQL",
+      "Sass",
+      "Tailwind CSS",
+    ],
+  },
+  { group: "3D", items: ["Three.js", "React Three Fiber", "Unity"] },
+  { group: "App", items: ["React Native (Expo)", "EAS Build"] },
+  { group: "Backend · Infra", items: ["Firebase", "Node.js", "Docker"] },
+  {
+    group: "Collaboration",
+    items: ["Claude Code", "Figma", "Swagger", "Postman"],
   },
 ];
+
+const OutLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a
+    className={styles["out-link"]}
+    href={href}
+    target="_blank"
+    rel="noreferrer noopener"
+  >
+    {children}
+    <ChevronRightIcon className={styles["out-mark"]} />
+  </a>
+);
 
 /** 로고 · 이름 · 직무 · 기간 한 줄. Jobs 와 Experience 가 같은 꼴이다. */
 const CareerRow = ({ name, role, since, logo, href, fill }: Career) => (
@@ -92,18 +129,7 @@ const CareerRow = ({ name, role, since, logo, href, fill }: Career) => (
     />
     <div className={styles["career-body"]}>
       <p>
-        {href ? (
-          <a
-            className={styles["career-link"]}
-            href={href}
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            {name}
-          </a>
-        ) : (
-          name
-        )}
+        {href ? <OutLink href={href}>{name}</OutLink> : name}
         <span className={styles["career-role"]}>{role}</span>
       </p>
       <p className={styles["career-since"]}>{since}</p>
@@ -156,35 +182,23 @@ const CareerContainer = () => {
         column="1 / -1"
       >
         <li>
-          <a
-            href="https://www.daangn.com/kr/group/%EB%8B%B9%EA%B7%BC%EC%9D%B4%EB%84%A4-%EC%9C%A0%EC%A0%80-%EB%AA%A8%EC%97%AC%EB%9D%BC-1d9k92dxan78/"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.daangn.com/kr/group/%EB%8B%B9%EA%B7%BC%EC%9D%B4%EB%84%A4-%EC%9C%A0%EC%A0%80-%EB%AA%A8%EC%97%AC%EB%9D%BC-1d9k92dxan78/">
             <p>당근이네</p>
-          </a>
+          </OutLink>
           <p>당근 마켓</p>
         </li>
         <hr />
         <li>
-          <a
-            href="https://genaimo.ailive.world/"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://genaimo.ailive.world/">
             <p>Genaimo - 젠아이모</p>
-          </a>
+          </OutLink>
           <p>아이리브</p>
         </li>
         {/* 끊음음 */}
         <hr />
 
         <li>
-          <a
-            href="https://www.samsungactive.co.kr/main.do"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.samsungactive.co.kr/main.do">
             <p
               data-tip="React.js"
               data-text-color="white"
@@ -192,7 +206,7 @@ const CareerContainer = () => {
             >
               삼성액티브자산운용
             </p>
-          </a>
+          </OutLink>
           <p>더즈 인터랙티브</p>
         </li>
         <li>
@@ -206,11 +220,7 @@ const CareerContainer = () => {
           <p>더즈 인터랙티브</p>
         </li>
         <li>
-          <a
-            href="https://www.jungkwanjang.co.kr/"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.jungkwanjang.co.kr/">
             <p
               data-tip="JSP"
               data-text-color="black"
@@ -218,15 +228,11 @@ const CareerContainer = () => {
             >
               정관장 kgc 리브랜딩
             </p>
-          </a>
+          </OutLink>
           <p>더즈 인터랙티브</p>
         </li>
         <li>
-          <a
-            href="https://www.lotteshopping.com/main"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://www.lotteshopping.com/main">
             <p
               data-tip="JS"
               data-text-color="black"
@@ -234,7 +240,7 @@ const CareerContainer = () => {
             >
               롯데백화점 리뉴얼 (웹,앱)
             </p>
-          </a>
+          </OutLink>
           <p>더즈 인터랙티브</p>
         </li>
         <li>
@@ -257,20 +263,12 @@ const CareerContainer = () => {
           >
             마포구 예쁜 카페 10선
           </p>
-          <a
-            target="_blank"
-            href="https://chuhongkyu.github.io/Cafe_HomePage/"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://chuhongkyu.github.io/Cafe_HomePage/">
             <p>마포구청</p>
-          </a>
+          </OutLink>
         </li>
         <li>
-          <a
-            target="_blank"
-            href="https://chuhongkyu.github.io/mapoCharacter/"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://chuhongkyu.github.io/mapoCharacter/">
             <p
               data-tip="리액트"
               data-text-color="white"
@@ -278,15 +276,11 @@ const CareerContainer = () => {
             >
               마포 버디즈 소개 홈페이지
             </p>
-          </a>
+          </OutLink>
           <p>마포구청</p>
         </li>
         <li>
-          <a
-            target="_blank"
-            href="https://mapo-project.github.io/SecondLife-frontend/"
-            rel="noreferrer noopener"
-          >
+          <OutLink href="https://mapo-project.github.io/SecondLife-frontend/">
             <p
               data-tip="리액트"
               data-text-color="white"
@@ -294,7 +288,7 @@ const CareerContainer = () => {
             >
               세컨드 라이프(헌 옷 수거 플랫폼)
             </p>
-          </a>
+          </OutLink>
           <p>마포구청</p>
         </li>
       </ProfileItem>
@@ -304,65 +298,18 @@ const CareerContainer = () => {
         title="Preferred Tools"
         column="1 / -1"
       >
-        <li>
-          <span>
-            <img
-              alt="React"
-              src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=React&logoColor=white"
-            />
-            <img
-              alt="TypeScript"
-              src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=TypeScript&logoColor=white"
-            />
-            <img
-              alt="Next.js"
-              src="https://img.shields.io/badge/Next.js-000000?style=flat-square&amp;logo=Next.js&amp;logoColor=white"
-            />
-            <img
-              alt="JavaScript"
-              src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=JavaScript&logoColor=white"
-            />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img
-              alt="Sass"
-              src="https://img.shields.io/badge/Sass-CC6699?style=flat-square&logo=Sass&logoColor=white"
-            />
-            <img
-              className="img-dark"
-              alt="tailwind"
-              src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=Tailwind%20CSS&logoColor=white"
-            />
-            <img
-              className="img-dark"
-              alt="styled-component"
-              src="https://img.shields.io/badge/styled%20components-DB7093?style=flat-square&logo=styled-components&logoColor=white"
-            />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=Docker&logoColor=white" />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img
-              alt="Node.js"
-              src="https://img.shields.io/badge/Node.js-339933?logo=Node.js&logoColor=white"
-            />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img
-              alt="Unity"
-              src="https://img.shields.io/badge/Unity-5f5a5f?style=flat-square&logo=Unity&logoColor=white"
-            />
-          </span>
-        </li>
+        {TOOLS.map(({ group, items }) => (
+          <li key={group} className={styles.tools}>
+            <p className={styles["tools-group"]}>{group}</p>
+            <div className={styles["tools-items"]}>
+              {items.map((item) => (
+                <span key={item} className={styles.tool}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </li>
+        ))}
       </ProfileItem>
     </motion.div>
   );

@@ -233,9 +233,6 @@ $modal-top-nav-z-index: 9;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition:
-      box-shadow 0.2s ease,
-      transform 0.2s ease;
 
     &::before {
       content: "";
@@ -374,14 +371,77 @@ $modal-top-nav-z-index: 9;
        * 검은 바탕은 투명 png 때문이다. 흰 로고가 밝은 카드 위에서 사라진다.
        * 불투명 jpg 는 바탕이 안 보이고 테두리만 남는다.
        */
-      // 링크도 본문과 같은 색이다. 전역 리셋이 없어서 두면 파란 밑줄이 뜬다.
-      .career-link {
-        color: inherit;
+      .out-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        color: $color-gray-900;
         text-decoration: none;
 
-        &:hover {
-          text-decoration: underline;
+        p {
+          color: inherit;
         }
+
+        &:hover {
+          color: $color-gray-1000;
+        }
+
+        &:focus:not(:focus-visible) {
+          outline: none;
+        }
+      }
+
+      li.tools {
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 12px 0;
+
+        & + & {
+          border-top: 1px solid $color-alpha-black-5;
+        }
+      }
+
+      .tools-group {
+        @include ty(t4, medium, true);
+        flex: none;
+        width: 128px;
+        padding-top: 4px;
+        color: $color-gray-600;
+      }
+
+      .tools-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tool {
+        @include ty(t4, regular, true);
+        display: inline-flex;
+        padding: 3px 10px;
+        border: 1px solid $color-alpha-black-5;
+        border-radius: $radius-pill;
+        background: $color-gray-100;
+        color: $color-gray-900;
+      }
+
+      @media (max-width: 520px) {
+        li.tools {
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .tools-group {
+          width: auto;
+          padding-top: 0;
+        }
+      }
+
+      .out-mark {
+        flex: none;
+        width: 9px;
+        height: 9px;
       }
 
       .career-logo {
@@ -410,11 +470,6 @@ $modal-top-nav-z-index: 9;
         border-top: 1px dashed $color-alpha-black-10;
         margin: 6px 0;
       }
-    }
-
-    .img-dark {
-      filter: brightness(0.4);
-      opacity: 0.8;
     }
   }
 
