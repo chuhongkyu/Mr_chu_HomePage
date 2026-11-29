@@ -70,13 +70,13 @@ const Hint = ({ gesture, title, sub, onClose }: HintProps) => (
  * 처음 온 사람에게 이 사이트를 보는 법을 알려 준다.
  *
  * 씬은 버튼이 아니라 줌으로 넘어간다. 알려 주지 않으면 첫 장면만 보고 나간다.
- * 안내는 말로 끝내지 않고 직접 해 보면 사라진다 — 줌을 굴리면 줌 안내가,
- * 캐릭터를 움직이면 젠아이모 안내가 할 일을 다 한 것이다.
+ * 안내는 말로 끝내지 않고 직접 해 보면 사라진다 — 줌을 굴리면 줌 안내가
+ * 할 일을 다 한 것이다. 젠아이모 안내는 여기 없다. 카드로 띄우면 정작
+ * 움직여 볼 캐릭터를 가려서, 바닥 위에서 직접 시범을 보인다(`GroundFinger`).
  */
 export const ViewGuide = () => {
   const done = useGuideStore((s) => s.done);
   const complete = useGuideStore((s) => s.complete);
-  const currentId = useCurrentProject().id;
   const ready = useReady(INTRO_DELAY_MS);
 
   useEffect(() => {
@@ -100,17 +100,6 @@ export const ViewGuide = () => {
         }}
         sub="가까이 다가가고 멀어지면서 다른 시기로 넘어가요"
         onClose={() => complete("zoom")}
-      />
-    );
-  }
-
-  if (currentId === "genaimo" && !done.genaimo) {
-    return (
-      <Hint
-        gesture="tap"
-        title={{ touch: "바닥을 눌러 보세요", mouse: "바닥을 클릭해 보세요" }}
-        sub="캐릭터가 그리로 달려가요. 캐릭터를 누르면 점프해요"
-        onClose={() => complete("genaimo")}
       />
     );
   }
@@ -158,5 +147,30 @@ export const CardHint = () => {
     </div>
   );
 };
+
+/**
+ * 바닥을 톡톡 누르는 손가락. 3D 씬 안의 `Html` 에 얹어 바닥 한 점에 붙인다.
+ *
+ * 손끝이 그림의 왼쪽 위라, 그 점이 바닥에 닿도록 상자를 그만큼 끌어 올린다.
+ * 누르는 박자는 `TouchRipple` 의 `loop` 와 같아야 물결이 손끝에서 퍼진다.
+ */
+export const GroundFinger = () => (
+  <div className={styles.ground} aria-hidden>
+    <Image
+      className={styles.groundHand}
+      src="/assets/img/guide/tap.png"
+      alt=""
+      width={56}
+      height={56}
+    />
+    <span className={styles.groundLabel}>
+      <span className={styles.onTouch}>바닥을 눌러 보세요</span>
+      <span className={styles.onMouse}>바닥을 클릭해 보세요</span>
+    </span>
+  </div>
+);
+
+/** 손가락이 한 번 누르는 데 걸리는 시간(초). 물결 주기와 맞춘다. */
+export const GROUND_TAP_PERIOD = 1.6;
 
 export default ViewGuide;

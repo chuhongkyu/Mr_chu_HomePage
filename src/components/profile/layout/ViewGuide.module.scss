@@ -86,6 +86,35 @@
   rotate: -90deg;
 }
 
+// ── 바닥 시범 ─────────────────────────────────────────────
+// 3D 바닥의 한 점에 붙는다. drei `Html` 은 그 점에 상자의 왼쪽 위를 맞추므로,
+// 손끝(그림의 왼쪽 위 18%·25%)이 점에 닿게 상자를 그만큼 끌어 올린다.
+.ground {
+  position: relative;
+  translate: -18% -25%;
+  pointer-events: none;
+}
+
+.groundHand {
+  display: block;
+  width: 56px;
+  height: 56px;
+  animation: ground-tap 1.6s ease-in-out infinite;
+}
+
+.groundLabel {
+  @include ty(t4, medium, true);
+  position: absolute;
+  top: 40px;
+  left: 54px;
+  padding: $space-3 $space-6;
+  border-radius: $radius-pill;
+  white-space: nowrap;
+  background: var(--color-font-base);
+  color: var(--color-bg-surface);
+  animation: guide-in 0.4s ease-out both;
+}
+
 // ── 손 움직임 ─────────────────────────────────────────────
 // 손이 멈춰 있으면 장식으로 읽힌다. 어떤 동작인지 몸으로 보여 줘야 한다.
 .hand[data-gesture="pinch"] {
@@ -146,11 +175,28 @@
   }
 }
 
+// 손끝 쪽(왼쪽 위)으로 다가가며 누른다. 12% 지점이 닿는 순간이고,
+// `TouchRipple` 은 그 순간(1.6s × 0.12)에 맞춰 퍼진다.
+@keyframes ground-tap {
+  0%,
+  30%,
+  100% {
+    translate: 6px 6px;
+    scale: 1;
+  }
+  12% {
+    translate: 0 0;
+    scale: 0.9;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hint,
   .bubble,
   .hand,
-  .pointer {
+  .pointer,
+  .groundHand,
+  .groundLabel {
     animation: none;
   }
 }

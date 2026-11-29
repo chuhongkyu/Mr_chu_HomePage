@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Html } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -17,6 +18,10 @@ import {
   GENAIMO_WORLD_SCALE,
   smoothstep,
 } from "@/components/profile/constants/zoomStages";
+import {
+  GROUND_TAP_PERIOD,
+  GroundFinger,
+} from "@/components/profile/layout/ViewGuide";
 import { useGuideStore } from "@/components/profile/store/useGuideStore";
 import { useMotionStore } from "@/components/profile/store/useMotionStore";
 import { useSceneClearStore } from "@/components/profile/store/useSceneClearStore";
@@ -29,9 +34,10 @@ import {
   drawLabel,
   type LabelTexture,
 } from "@/components/profile/webgl/common/canvasText";
+import TouchRipple from "@/components/profile/webgl/common/TouchRipple";
 import ExportTrace from "@/components/profile/webgl/object/ExportTrace";
 import FlightPath from "@/components/profile/webgl/object/FlightPath";
-import { color } from "@/style/tokens.generated";
+import { color, layer } from "@/style/tokens.generated";
 import { track } from "@/utils/analytics";
 
 /**
@@ -187,6 +193,19 @@ const BODY_RADIUS = 2;
 /** 몇 번째 누름마다 화를 낼지. 나머지는 점프한다. */
 const ANGRY_EVERY = 5;
 
+/**
+ * 바닥 누르기 시범을 보이는 자리. 화면에서 캐릭터 발의 오른쪽 아래다.
+ * 캐릭터 위에 두면 시범이 캐릭터를 가리고, 왼쪽 위는 건물 그림이라 바닥처럼
+ * 안 보인다.
+ */
+const DEMO_POINT: [number, number, number] = [12.7, 0, 1.4];
+
+/** 들어오자마자 띄우면 진입 연출(생각하는 동작)과 겹친다. */
+const DEMO_DELAY_MS = 1200;
+
+/** 손끝이 닿는 순간. `ground-tap` 키프레임의 12% 지점이다. */
+const DEMO_RIPPLE_OFFSET = GROUND_TAP_PERIOD * 0.12;
+
 /** 캐릭터를 누르는 판정 상자. 키(11.57)와 몸통 폭에 맞춘다. */
 const HIT_HEIGHT = 11.57;
 const HIT_WIDTH = 5;
@@ -323,6 +342,23 @@ export const GenaimoScene = () => {
    * 되돌린다.
    */
   const currentId = useCurrentProject().id;
+
+  /** 바닥을 누른 자리마다 하나씩 퍼지고, 다 퍼지면 지운다. */
+  const [ripples, setRipples] = useState<
+    { id: number; at: [number, number, number] }[]
+  >([]);
+  const rippleId = useRef(0);
+
+  const guided = useGuideStore((s) => s.done.genaimo);
+  const [demoReady, setDemoReady] = useState(false);
+  useEffect(() => {
+    if (currentId !== SCENE_ID || guided) {
+      setDemoReady(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setDemoReady(true), DEMO_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [currentId, guided]);
   useEffect(() => {
     if (currentId !== SCENE_ID) return;
     play("thinking");
@@ -386,6 +422,12 @@ export const GenaimoScene = () => {
     destination.current = new THREE.Vector3(local.x, 0, local.z);
     play("running");
     useGuideStore.getState().complete("genaimo");
+
+    rippleId.current += 1;
+    setRipples((list) => [
+      ...list,
+      { id: rippleId.current, at: [local.x, 0, local.z] },
+    ]);
   };
 
   /** 자기 자신을 누른 횟수. 화낼 차례인지만 세면 되므로 ref 로 둔다. */
@@ -449,6 +491,34 @@ export const GenaimoScene = () => {
           side={THREE.DoubleSide}
         />
       </mesh>
+
+      {ripples.map((ripple) => (
+        <TouchRipple
+          key={ripple.id}
+          position={ripple.at}
+          onDone={() =>
+            setRipples((list) => list.filter((r) => r.id !== ripple.id))
+          }
+        />
+      ))}
+
+      {/* 처음 온 사람에게 바닥을 눌러 보라고 시범을 보인다. 직접 누르면 사라진다. */}
+      {demoReady && (
+        <>
+          <TouchRipple
+            position={DEMO_POINT}
+            loop={GROUND_TAP_PERIOD}
+            offset={DEMO_RIPPLE_OFFSET}
+          />
+          <Html
+            position={DEMO_POINT}
+            zIndexRange={[layer["scene-html"], 0]}
+            pointerEvents="none"
+          >
+            <GroundFinger />
+          </Html>
+        </>
+      )}
 
       <group ref={body}>
         {/* 누름 판정은 이 상자가 받는다. 스킨드 메시에 직접 걸면 안 잡힌다 —
