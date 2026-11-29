@@ -375,11 +375,15 @@ $modal-top-nav-z-index: 9;
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        color: inherit;
+        color: $color-gray-900;
         text-decoration: none;
 
+        p {
+          color: inherit;
+        }
+
         &:hover {
-          text-decoration: underline;
+          color: $color-gray-1000;
         }
 
         &:focus:not(:focus-visible) {
@@ -391,7 +395,6 @@ $modal-top-nav-z-index: 9;
         flex: none;
         width: 9px;
         height: 9px;
-        color: $color-gray-400;
       }
 
       .career-logo {
