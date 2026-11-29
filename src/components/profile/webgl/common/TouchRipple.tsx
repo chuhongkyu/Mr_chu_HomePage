@@ -12,6 +12,12 @@ const DURATION = 1.2;
 /** 두 번째 링이 늦게 출발하는 양. 겹쳐 퍼져야 물결로 읽힌다. */
 const SECOND_RING_DELAY = 0.2;
 
+/**
+ * 레이캐스트에서 빼는 표시. 물결은 바닥 바로 위에 뜨므로, 잡히면 그 자리를
+ * 다시 누른 클릭이 바닥 대신 물결에 맞는다.
+ */
+const SKIP = () => {};
+
 const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1);
 const easeOut = (x: number) => 1 - (1 - x) ** 3;
 
@@ -122,6 +128,7 @@ export const TouchRipple = ({
     // 바닥과 딱 붙이면 같은 깊이에서 싸운다. 아주 조금 띄운다.
     <group position={position} rotation={[-Math.PI / 2, 0, 0]}>
       <mesh
+        raycast={SKIP}
         ref={dot}
         geometry={geometry.dot}
         material={materials[0]}
@@ -129,6 +136,7 @@ export const TouchRipple = ({
         renderOrder={2}
       />
       <mesh
+        raycast={SKIP}
         ref={ring1}
         geometry={geometry.ring}
         material={materials[1]}
@@ -136,6 +144,7 @@ export const TouchRipple = ({
         renderOrder={2}
       />
       <mesh
+        raycast={SKIP}
         ref={ring2}
         geometry={geometry.ring}
         material={materials[2]}

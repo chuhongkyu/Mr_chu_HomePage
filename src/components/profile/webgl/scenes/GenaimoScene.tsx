@@ -19,6 +19,7 @@ import {
   smoothstep,
 } from "@/components/profile/constants/zoomStages";
 import {
+  GROUND_FINGER_WRAPPER,
   GROUND_TAP_PERIOD,
   GroundFinger,
 } from "@/components/profile/layout/ViewGuide";
@@ -512,10 +513,13 @@ export const GenaimoScene = () => {
             loop={GROUND_TAP_PERIOD}
             offset={DEMO_RIPPLE_OFFSET}
           />
+          {/* 감싸는 상자가 두 겹이다. 바깥은 `wrapperClass`, 안쪽은 `style` 로만
+              닿는다. `pointerEvents` prop 은 transform 모드 전용이라 안 먹는다. */}
           <Html
             position={DEMO_POINT}
             zIndexRange={[layer["scene-html"], 0]}
-            pointerEvents="none"
+            wrapperClass={GROUND_FINGER_WRAPPER}
+            style={{ pointerEvents: "none" }}
           >
             <GroundFinger />
           </Html>

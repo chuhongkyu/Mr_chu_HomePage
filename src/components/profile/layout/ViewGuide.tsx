@@ -173,4 +173,13 @@ export const GroundFinger = () => (
 /** 손가락이 한 번 누르는 데 걸리는 시간(초). 물결 주기와 맞춘다. */
 export const GROUND_TAP_PERIOD = 1.6;
 
+/**
+ * `GroundFinger` 를 감싸는 drei `Html` 바깥 상자에 거는 클래스.
+ *
+ * drei 의 `pointerEvents` prop 은 `transform` 모드에서만 먹는다. 이 시범은
+ * `transform` 없이 쓰므로 그 prop 은 아무 일도 안 하고, 감싸는 상자가
+ * 기본값(auto)으로 남아 손가락 위를 누른 클릭을 가로챈다.
+ */
+export const GROUND_FINGER_WRAPPER = styles.passThrough;
+
 export default ViewGuide;
