@@ -1,11 +1,5 @@
 import { SVGProps } from "react";
 
-/**
- * 가는 오른쪽 꺾쇠. 원본은 svgrepo 의 right-thin-chevron.
- *
- * 원본은 `fill="#010002"` 로 색이 박혀 있다. `currentColor` 로 바꿔 놓아야
- * 둘러싼 글자색을 따라가고, 쓰는 쪽에서 CSS `color` 하나로 칠할 수 있다.
- */
 const ChevronRightIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
     viewBox="0 0 185.343 185.343"

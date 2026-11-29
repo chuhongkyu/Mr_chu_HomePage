@@ -57,7 +57,6 @@ const JOBS: Career[] = [
   },
 ];
 
-// 최신이 위다. 맨 위 줄이 지금 무엇을 하는지 말해야 한다.
 const EXPERIENCES: Career[] = [
   {
     name: "우리말 추측하기",
@@ -70,10 +69,10 @@ const EXPERIENCES: Career[] = [
   {
     name: "패스트 캠퍼스",
     role: "R3F 강사",
-    since: "2023.10 ~",
+    since: "2023.10 ~ 2026.08",
     logo: "/assets/img/resume/fastcampus_icon.png",
     fill: true,
-    href: "https://fastcampus.co.kr/dev_online_3dinteractive",
+    href: "https://fastcampus.co.kr/story_article_interactive",
   },
   {
     name: "Sticker Slime",
@@ -84,12 +83,6 @@ const EXPERIENCES: Career[] = [
   },
 ];
 
-/**
- * 새 창으로 열리는 링크. 끝의 꺾쇠가 "누르면 간다" 를 말한다.
- *
- * 밑줄만으로는 링크인지 안 읽힌다 — 이 페이지는 글자 대부분이 같은 색이라
- * 밑줄 친 이름이 강조인지 링크인지 구분이 안 된다.
- */
 const OutLink = ({ href, children }: { href: string; children: ReactNode }) => (
   <a
     className={styles["out-link"]}
