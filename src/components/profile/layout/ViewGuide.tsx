@@ -34,18 +34,13 @@ const useReady = (delay = 0) => {
   return ready;
 };
 
-/** 손가락으로 만지는 기기인지. 안내 문구가 갈린다. */
-const useTouch = () => {
-  const [touch, setTouch] = useState(false);
-  useEffect(() => {
-    setTouch(window.matchMedia("(pointer: coarse)").matches);
-  }, []);
-  return touch;
-};
-
 type HintProps = {
   gesture: "pinch" | "tap";
-  title: string;
+  /**
+   * 기기마다 할 말이 다르다. 둘 다 그려 두고 CSS 가 하나만 보인다 —
+   * JS 로 기기를 재면 그 사이 엉뚱한 문구가 한 번 보인다.
+   */
+  title: { touch: string; mouse: string };
   sub: string;
   onClose: () => void;
 };
@@ -60,7 +55,10 @@ const Hint = ({ gesture, title, sub, onClose }: HintProps) => (
       width={80}
       height={80}
     />
-    <p className={styles.title}>{title}</p>
+    <p className={styles.title}>
+      <span className={styles.onTouch}>{title.touch}</span>
+      <span className={styles.onMouse}>{title.mouse}</span>
+    </p>
     <p className={styles.sub}>{sub}</p>
     <button type="button" className={styles.close} onClick={onClose}>
       알겠어요
@@ -80,7 +78,6 @@ export const ViewGuide = () => {
   const complete = useGuideStore((s) => s.complete);
   const currentId = useCurrentProject().id;
   const ready = useReady(INTRO_DELAY_MS);
-  const touch = useTouch();
 
   useEffect(() => {
     if (done.zoom) return;
@@ -97,9 +94,10 @@ export const ViewGuide = () => {
     return (
       <Hint
         gesture="pinch"
-        title={
-          touch ? "두 손가락으로 벌리고 오므려 보세요" : "휠을 굴려 보세요"
-        }
+        title={{
+          touch: "두 손가락으로 줌인·줌아웃 해 보세요",
+          mouse: "휠을 굴려 보세요",
+        }}
         sub="가까이 다가가고 멀어지면서 다른 시기로 넘어가요"
         onClose={() => complete("zoom")}
       />
@@ -110,7 +108,7 @@ export const ViewGuide = () => {
     return (
       <Hint
         gesture="tap"
-        title={touch ? "바닥을 눌러 보세요" : "바닥을 클릭해 보세요"}
+        title={{ touch: "바닥을 눌러 보세요", mouse: "바닥을 클릭해 보세요" }}
         sub="캐릭터가 그리로 달려가요. 캐릭터를 누르면 점프해요"
         onClose={() => complete("genaimo")}
       />

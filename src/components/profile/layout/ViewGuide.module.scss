@@ -135,3 +135,20 @@
     animation: none;
   }
 }
+
+// ── 기기별 문구 ───────────────────────────────────────────
+// 기본은 손가락이다. 마우스로 가리키는 기기에서만 "휠" 문구로 바꾼다.
+// 폰에는 휠이 없어서 거꾸로 두면 없는 걸 하라고 시키게 된다.
+.onMouse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .onTouch {
+    display: none;
+  }
+
+  .onMouse {
+    display: inline;
+  }
+}
