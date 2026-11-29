@@ -83,6 +83,38 @@ const EXPERIENCES: Career[] = [
   },
 ];
 
+const TOOLS = [
+  {
+    group: "Frontend",
+    items: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Remix",
+      "GraphQL",
+      "Sass",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    group: "App",
+    items: ["React Native (Expo)", "EAS Build", "App Store · Google Play 배포"],
+  },
+  {
+    group: "Backend · Infra",
+    items: [
+      "Firebase (Functions, Firestore, Auth, App Check)",
+      "Node.js",
+      "Docker",
+    ],
+  },
+  { group: "3D", items: ["Three.js", "React Three Fiber", "Unity"] },
+  {
+    group: "Collaboration",
+    items: ["Claude Code", "Figma", "Swagger", "Postman"],
+  },
+];
+
 const OutLink = ({ href, children }: { href: string; children: ReactNode }) => (
   <a
     className={styles["out-link"]}
@@ -276,65 +308,18 @@ const CareerContainer = () => {
         title="Preferred Tools"
         column="1 / -1"
       >
-        <li>
-          <span>
-            <img
-              alt="React"
-              src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=React&logoColor=white"
-            />
-            <img
-              alt="TypeScript"
-              src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=TypeScript&logoColor=white"
-            />
-            <img
-              alt="Next.js"
-              src="https://img.shields.io/badge/Next.js-000000?style=flat-square&amp;logo=Next.js&amp;logoColor=white"
-            />
-            <img
-              alt="JavaScript"
-              src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=JavaScript&logoColor=white"
-            />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img
-              alt="Sass"
-              src="https://img.shields.io/badge/Sass-CC6699?style=flat-square&logo=Sass&logoColor=white"
-            />
-            <img
-              className="img-dark"
-              alt="tailwind"
-              src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=Tailwind%20CSS&logoColor=white"
-            />
-            <img
-              className="img-dark"
-              alt="styled-component"
-              src="https://img.shields.io/badge/styled%20components-DB7093?style=flat-square&logo=styled-components&logoColor=white"
-            />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=Docker&logoColor=white" />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img
-              alt="Node.js"
-              src="https://img.shields.io/badge/Node.js-339933?logo=Node.js&logoColor=white"
-            />
-          </span>
-        </li>
-        <li>
-          <span>
-            <img
-              alt="Unity"
-              src="https://img.shields.io/badge/Unity-5f5a5f?style=flat-square&logo=Unity&logoColor=white"
-            />
-          </span>
-        </li>
+        {TOOLS.map(({ group, items }) => (
+          <li key={group} className={styles.tools}>
+            <p className={styles["tools-group"]}>{group}</p>
+            <div className={styles["tools-items"]}>
+              {items.map((item) => (
+                <span key={item} className={styles.tool}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </li>
+        ))}
       </ProfileItem>
     </motion.div>
   );
