@@ -96,19 +96,9 @@ const TOOLS = [
       "Tailwind CSS",
     ],
   },
-  {
-    group: "App",
-    items: ["React Native (Expo)", "EAS Build", "App Store · Google Play 배포"],
-  },
-  {
-    group: "Backend · Infra",
-    items: [
-      "Firebase (Functions, Firestore, Auth, App Check)",
-      "Node.js",
-      "Docker",
-    ],
-  },
   { group: "3D", items: ["Three.js", "React Three Fiber", "Unity"] },
+  { group: "App", items: ["React Native (Expo)", "EAS Build"] },
+  { group: "Backend · Infra", items: ["Firebase", "Node.js", "Docker"] },
   {
     group: "Collaboration",
     items: ["Claude Code", "Figma", "Swagger", "Postman"],
