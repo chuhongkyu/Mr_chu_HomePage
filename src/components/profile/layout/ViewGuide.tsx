@@ -1,0 +1,164 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+
+import { BASE_VIEW_HEIGHT } from "@/components/profile/constants/zoomStages";
+import { useGuideStore } from "@/components/profile/store/useGuideStore";
+import { useCurrentProject } from "@/components/profile/store/useSceneStore";
+import { useZoomStore } from "@/components/profile/store/useZoomStore";
+
+import styles from "@/components/profile/layout/ViewGuide.module.scss";
+
+/** 내비가 올라오고 첫 장면이 자리 잡은 뒤에 띄운다. 로딩 위에 겹치면 못 본다. */
+const INTRO_DELAY_MS = 1600;
+
+/** 담는 세로가 이만큼 움직이면 직접 굴려 본 것으로 친다. */
+const ZOOM_MOVED = 2;
+
+/** 카드 안내는 누르지 않아도 이만큼 지나면 접는다. 계속 떠 있으면 카드를 가린다. */
+const CARD_HINT_MS = 8000;
+
+/**
+ * 안내를 띄워도 되는지.
+ *
+ * 본 기록은 localStorage 에 있어서 서버는 모른다. 첫 렌더에 바로 그리면
+ * 서버가 그린 것과 달라 하이드레이션이 깨지므로, 마운트한 뒤에만 판단한다.
+ */
+const useReady = (delay = 0) => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), delay);
+    return () => window.clearTimeout(timer);
+  }, [delay]);
+  return ready;
+};
+
+/** 손가락으로 만지는 기기인지. 안내 문구가 갈린다. */
+const useTouch = () => {
+  const [touch, setTouch] = useState(false);
+  useEffect(() => {
+    setTouch(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+  return touch;
+};
+
+type HintProps = {
+  gesture: "pinch" | "tap";
+  title: string;
+  sub: string;
+  onClose: () => void;
+};
+
+const Hint = ({ gesture, title, sub, onClose }: HintProps) => (
+  <div className={styles.hint} role="status">
+    <Image
+      className={styles.hand}
+      data-gesture={gesture}
+      src={`/assets/img/guide/${gesture}.png`}
+      alt=""
+      width={80}
+      height={80}
+    />
+    <p className={styles.title}>{title}</p>
+    <p className={styles.sub}>{sub}</p>
+    <button type="button" className={styles.close} onClick={onClose}>
+      알겠어요
+    </button>
+  </div>
+);
+
+/**
+ * 처음 온 사람에게 이 사이트를 보는 법을 알려 준다.
+ *
+ * 씬은 버튼이 아니라 줌으로 넘어간다. 알려 주지 않으면 첫 장면만 보고 나간다.
+ * 안내는 말로 끝내지 않고 직접 해 보면 사라진다 — 줌을 굴리면 줌 안내가,
+ * 캐릭터를 움직이면 젠아이모 안내가 할 일을 다 한 것이다.
+ */
+export const ViewGuide = () => {
+  const done = useGuideStore((s) => s.done);
+  const complete = useGuideStore((s) => s.complete);
+  const currentId = useCurrentProject().id;
+  const ready = useReady(INTRO_DELAY_MS);
+  const touch = useTouch();
+
+  useEffect(() => {
+    if (done.zoom) return;
+    return useZoomStore.subscribe((state) => {
+      if (Math.abs(state.viewHeight - BASE_VIEW_HEIGHT) > ZOOM_MOVED) {
+        complete("zoom");
+      }
+    });
+  }, [done.zoom, complete]);
+
+  if (!ready) return null;
+
+  if (!done.zoom) {
+    return (
+      <Hint
+        gesture="pinch"
+        title={
+          touch ? "두 손가락으로 벌리고 오므려 보세요" : "휠을 굴려 보세요"
+        }
+        sub="가까이 다가가고 멀어지면서 다른 시기로 넘어가요"
+        onClose={() => complete("zoom")}
+      />
+    );
+  }
+
+  if (currentId === "genaimo" && !done.genaimo) {
+    return (
+      <Hint
+        gesture="tap"
+        title={touch ? "바닥을 눌러 보세요" : "바닥을 클릭해 보세요"}
+        sub="캐릭터가 그리로 달려가요. 캐릭터를 누르면 점프해요"
+        onClose={() => complete("genaimo")}
+      />
+    );
+  }
+
+  return null;
+};
+
+/**
+ * 아래 카드를 가리키는 손. 내비 안에 둔다.
+ *
+ * 화면 좌표로 띄우면 카드 높이가 씬마다 달라서 손끝이 빗나간다. 카드와 같은
+ * 상자에 얹어야 어느 씬에서든 같은 자리를 짚는다.
+ */
+export const CardHint = () => {
+  const done = useGuideStore((s) => s.done);
+  const complete = useGuideStore((s) => s.complete);
+  const currentId = useCurrentProject().id;
+  const ready = useReady();
+
+  // 젠아이모 안내와 겹치면 둘 다 못 읽는다. 그쪽이 먼저다.
+  const blocked = currentId === "genaimo" && !done.genaimo;
+  const show = ready && done.zoom && !done.card && !blocked;
+
+  useEffect(() => {
+    if (!show) return;
+    const timer = window.setTimeout(() => complete("card"), CARD_HINT_MS);
+    return () => window.clearTimeout(timer);
+  }, [show, complete]);
+
+  if (!show) return null;
+
+  return (
+    <div className={styles.card} aria-hidden>
+      <span className={styles.bubble}>
+        카드를 누르면 자세한 이야기가 열려요
+      </span>
+      <Image
+        className={styles.pointer}
+        data-gesture="tap"
+        src="/assets/img/guide/tap.png"
+        alt=""
+        width={64}
+        height={64}
+      />
+    </div>
+  );
+};
+
+export default ViewGuide;

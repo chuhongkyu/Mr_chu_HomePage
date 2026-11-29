@@ -87,6 +87,7 @@ export const layer = {
   "scene-html": 3,
   "header": 5,
   "nav": 6,
+  "guide": 7,
   "hotspot-card": 8,
   "sheet-backdrop": 10,
   "sheet": 11,

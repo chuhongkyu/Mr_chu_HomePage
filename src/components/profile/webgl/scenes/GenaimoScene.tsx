@@ -17,6 +17,7 @@ import {
   GENAIMO_WORLD_SCALE,
   smoothstep,
 } from "@/components/profile/constants/zoomStages";
+import { useGuideStore } from "@/components/profile/store/useGuideStore";
 import { useMotionStore } from "@/components/profile/store/useMotionStore";
 import { useSceneClearStore } from "@/components/profile/store/useSceneClearStore";
 import { useCurrentProject } from "@/components/profile/store/useSceneStore";
@@ -384,6 +385,7 @@ export const GenaimoScene = () => {
     const local = rig.current.worldToLocal(event.point.clone());
     destination.current = new THREE.Vector3(local.x, 0, local.z);
     play("running");
+    useGuideStore.getState().complete("genaimo");
   };
 
   /** 자기 자신을 누른 횟수. 화낼 차례인지만 세면 되므로 ref 로 둔다. */
@@ -396,6 +398,8 @@ export const GenaimoScene = () => {
 
     // 달리던 중이면 멈춘다. 뛰면서 점프하면 어느 쪽 반응인지 읽히지 않는다.
     destination.current = null;
+
+    useGuideStore.getState().complete("genaimo");
 
     taps.current += 1;
     play(taps.current % ANGRY_EVERY === 0 ? "angry" : "jump");

@@ -13,6 +13,11 @@
     "$type": "number",
     "$value": 6
   },
+  "guide": {
+    "$type": "number",
+    "$value": 7,
+    "$description": "처음 온 사람에게 보는 법을 알려 주는 손 그림. 내비(6) 위에 떠야 카드를 가리킬 수 있고, 핫스팟 카드(8)보다는 아래다."
+  },
   "hotspot-card": {
     "$type": "number",
     "$value": 8,

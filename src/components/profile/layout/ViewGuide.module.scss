@@ -1,0 +1,137 @@
+@use "system" as *;
+
+// 화면 위쪽 3분의 1 쯤에 띄운다. 가운데는 캐릭터와 그림의 주인공 자리라
+// 거기에 얹으면 안내가 안내할 대상을 가린다.
+.hint {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $layer-guide;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+  width: min(300px, calc(100vw - #{$space-10} * 2));
+  padding: $space-8 $space-10 $space-10;
+  border-radius: $radius-2xl;
+  text-align: center;
+
+  // 내비와 같은 유리. 한 화면에 두 가지 재질이 섞이지 않게 한다.
+  @include glass($opacity: 58%, $blur: 16px, $border: color-mix(in srgb, $color-gray-0 55%, transparent));
+  @include glass-raised;
+
+  animation: guide-in 0.4s ease-out both;
+}
+
+.hand {
+  width: 80px;
+  height: 80px;
+}
+
+.title {
+  @include ty(t5, bold, true);
+  color: var(--color-font-base);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  @include ty(t4, regular, true);
+  color: var(--color-font-muted);
+}
+
+.close {
+  @include ty(t4, medium, true);
+  margin-top: $space-3;
+  padding: $space-3 $space-8;
+  border: 0;
+  border-radius: $radius-pill;
+  background: var(--color-font-base);
+  color: var(--color-bg-surface);
+  cursor: pointer;
+}
+
+// ── 카드 안내 ─────────────────────────────────────────────
+// 내비 상자에 붙는다. 내비가 position: absolute 라 그대로 기준이 된다.
+.card {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  @include ty(t4, medium, true);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + #{$space-4});
+  padding: $space-3 $space-6;
+  border-radius: $radius-pill;
+  white-space: nowrap;
+  background: var(--color-font-base);
+  color: var(--color-bg-surface);
+  animation: guide-in 0.4s ease-out both;
+}
+
+// 손끝이 왼쪽 위를 향한 그림이라, 카드 오른쪽 아래 모서리에 두면
+// 그대로 카드 안쪽을 짚는다.
+.pointer {
+  position: absolute;
+  right: -20px;
+  bottom: -24px;
+  width: 64px;
+  height: 64px;
+}
+
+// ── 손 움직임 ─────────────────────────────────────────────
+// 손이 멈춰 있으면 장식으로 읽힌다. 어떤 동작인지 몸으로 보여 줘야 한다.
+.hand[data-gesture="pinch"] {
+  animation: pinch 1.6s ease-in-out infinite;
+}
+
+.hand[data-gesture="tap"],
+.pointer {
+  animation: tap 1.2s ease-in-out infinite;
+}
+
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes pinch {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 0.88;
+  }
+}
+
+@keyframes tap {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  45% {
+    translate: -4px -4px;
+    scale: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint,
+  .bubble,
+  .hand,
+  .pointer {
+    animation: none;
+  }
+}

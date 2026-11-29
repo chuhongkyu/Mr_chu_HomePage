@@ -9,6 +9,8 @@ import LinkedInPopup from "@/components/profile/common/LinkedInPopup";
 import { PROJECTS } from "@/components/profile/constants/projects";
 import { stageFor } from "@/components/profile/constants/zoomStages";
 import SceneNav from "@/components/profile/layout/SceneNav";
+import ViewGuide from "@/components/profile/layout/ViewGuide";
+import { useGuideStore } from "@/components/profile/store/useGuideStore";
 import { useMotionStore } from "@/components/profile/store/useMotionStore";
 import { useSceneClearStore } from "@/components/profile/store/useSceneClearStore";
 import {
@@ -103,6 +105,8 @@ const Scene = () => {
   const play = useMotionStore((s) => s.play);
 
   const openLink = useCallback(() => {
+    // 카드를 눌러 봤으니 카드 안내는 할 일을 다 했다.
+    useGuideStore.getState().complete("card");
     // 카드를 누르면 캐릭터가 먼저 반응한다. 이 동작이 씬을 클리어한다.
     if (project.linkMotion) play(project.linkMotion);
 
@@ -172,6 +176,7 @@ const Scene = () => {
       </Canvas>
 
       <SceneNav onOpenLink={openLink} />
+      <ViewGuide />
 
       {/* 기즈모가 있는 씬에서만 띄운다. 다른 씬에서는 만질 대상이 없다. */}
       {(showPanelDock || showStageDock) && (
