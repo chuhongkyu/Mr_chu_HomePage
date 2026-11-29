@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Html } from "@react-three/drei";
 import { type ThreeEvent, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -17,6 +18,12 @@ import {
   GENAIMO_WORLD_SCALE,
   smoothstep,
 } from "@/components/profile/constants/zoomStages";
+import {
+  GROUND_FINGER_WRAPPER,
+  GROUND_TAP_PERIOD,
+  GroundFinger,
+} from "@/components/profile/layout/ViewGuide";
+import { useGuideStore } from "@/components/profile/store/useGuideStore";
 import { useMotionStore } from "@/components/profile/store/useMotionStore";
 import { useSceneClearStore } from "@/components/profile/store/useSceneClearStore";
 import { useCurrentProject } from "@/components/profile/store/useSceneStore";
@@ -28,9 +35,10 @@ import {
   drawLabel,
   type LabelTexture,
 } from "@/components/profile/webgl/common/canvasText";
+import TouchRipple from "@/components/profile/webgl/common/TouchRipple";
 import ExportTrace from "@/components/profile/webgl/object/ExportTrace";
 import FlightPath from "@/components/profile/webgl/object/FlightPath";
-import { color } from "@/style/tokens.generated";
+import { color, layer } from "@/style/tokens.generated";
 import { track } from "@/utils/analytics";
 
 /**
@@ -186,6 +194,21 @@ const BODY_RADIUS = 2;
 /** 몇 번째 누름마다 화를 낼지. 나머지는 점프한다. */
 const ANGRY_EVERY = 5;
 
+/**
+ * 바닥 누르기 시범을 보이는 자리. 화면에서 캐릭터 발의 왼쪽 아래 빈 보도다.
+ *
+ * 오른쪽 아래에 두면 말풍선이 화면 오른쪽 끝에서 잘리고, 캐릭터 위에 두면
+ * 시범이 캐릭터를 가린다. 로컬 1 이 화면에서 약 12px 이라 발에서 왼쪽
+ * 128px · 아래 145px 쯤에 온다.
+ */
+const DEMO_POINT: [number, number, number] = [6.5, 0, 21.2];
+
+/** 들어오자마자 띄우면 진입 연출(생각하는 동작)과 겹친다. */
+const DEMO_DELAY_MS = 1200;
+
+/** 손끝이 닿는 순간. `ground-tap` 키프레임의 12% 지점이다. */
+const DEMO_RIPPLE_OFFSET = GROUND_TAP_PERIOD * 0.12;
+
 /** 캐릭터를 누르는 판정 상자. 키(11.57)와 몸통 폭에 맞춘다. */
 const HIT_HEIGHT = 11.57;
 const HIT_WIDTH = 5;
@@ -322,6 +345,23 @@ export const GenaimoScene = () => {
    * 되돌린다.
    */
   const currentId = useCurrentProject().id;
+
+  /** 바닥을 누른 자리마다 하나씩 퍼지고, 다 퍼지면 지운다. */
+  const [ripples, setRipples] = useState<
+    { id: number; at: [number, number, number] }[]
+  >([]);
+  const rippleId = useRef(0);
+
+  const guided = useGuideStore((s) => s.done.genaimo);
+  const [demoReady, setDemoReady] = useState(false);
+  useEffect(() => {
+    if (currentId !== SCENE_ID || guided) {
+      setDemoReady(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setDemoReady(true), DEMO_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [currentId, guided]);
   useEffect(() => {
     if (currentId !== SCENE_ID) return;
     play("thinking");
@@ -384,6 +424,13 @@ export const GenaimoScene = () => {
     const local = rig.current.worldToLocal(event.point.clone());
     destination.current = new THREE.Vector3(local.x, 0, local.z);
     play("running");
+    useGuideStore.getState().complete("genaimo");
+
+    rippleId.current += 1;
+    setRipples((list) => [
+      ...list,
+      { id: rippleId.current, at: [local.x, 0, local.z] },
+    ]);
   };
 
   /** 자기 자신을 누른 횟수. 화낼 차례인지만 세면 되므로 ref 로 둔다. */
@@ -396,6 +443,8 @@ export const GenaimoScene = () => {
 
     // 달리던 중이면 멈춘다. 뛰면서 점프하면 어느 쪽 반응인지 읽히지 않는다.
     destination.current = null;
+
+    useGuideStore.getState().complete("genaimo");
 
     taps.current += 1;
     play(taps.current % ANGRY_EVERY === 0 ? "angry" : "jump");
@@ -445,6 +494,37 @@ export const GenaimoScene = () => {
           side={THREE.DoubleSide}
         />
       </mesh>
+
+      {ripples.map((ripple) => (
+        <TouchRipple
+          key={ripple.id}
+          position={ripple.at}
+          onDone={() =>
+            setRipples((list) => list.filter((r) => r.id !== ripple.id))
+          }
+        />
+      ))}
+
+      {/* 처음 온 사람에게 바닥을 눌러 보라고 시범을 보인다. 직접 누르면 사라진다. */}
+      {demoReady && (
+        <>
+          <TouchRipple
+            position={DEMO_POINT}
+            loop={GROUND_TAP_PERIOD}
+            offset={DEMO_RIPPLE_OFFSET}
+          />
+          {/* 감싸는 상자가 두 겹이다. 바깥은 `wrapperClass`, 안쪽은 `style` 로만
+              닿는다. `pointerEvents` prop 은 transform 모드 전용이라 안 먹는다. */}
+          <Html
+            position={DEMO_POINT}
+            zIndexRange={[layer["scene-html"], 0]}
+            wrapperClass={GROUND_FINGER_WRAPPER}
+            style={{ pointerEvents: "none" }}
+          >
+            <GroundFinger />
+          </Html>
+        </>
+      )}
 
       <group ref={body}>
         {/* 누름 판정은 이 상자가 받는다. 스킨드 메시에 직접 걸면 안 잡힌다 —

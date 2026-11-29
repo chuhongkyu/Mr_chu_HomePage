@@ -1,0 +1,225 @@
+@use "system" as *;
+
+// 화면 위쪽 3분의 1 쯤에 띄운다. 가운데는 캐릭터와 그림의 주인공 자리라
+// 거기에 얹으면 안내가 안내할 대상을 가린다.
+.hint {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $layer-guide;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-3;
+  width: min(300px, calc(100vw - #{$space-10} * 2));
+  padding: $space-8 $space-10 $space-10;
+  border-radius: $radius-2xl;
+  text-align: center;
+
+  // 내비와 같은 유리. 한 화면에 두 가지 재질이 섞이지 않게 한다.
+  @include glass($opacity: 58%, $blur: 16px, $border: color-mix(in srgb, $color-gray-0 55%, transparent));
+  @include glass-raised;
+
+  animation: guide-in 0.4s ease-out both;
+}
+
+.hand {
+  width: 80px;
+  height: 80px;
+}
+
+.title {
+  @include ty(t5, bold, true);
+  color: var(--color-font-base);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  @include ty(t4, regular, true);
+  color: var(--color-font-muted);
+}
+
+.close {
+  @include ty(t4, medium, true);
+  margin-top: $space-3;
+  padding: $space-3 $space-8;
+  border: 0;
+  border-radius: $radius-pill;
+  background: var(--color-font-base);
+  color: var(--color-bg-surface);
+  cursor: pointer;
+}
+
+// ── 카드 안내 ─────────────────────────────────────────────
+// 내비 상자에 붙는다. 내비가 position: absolute 라 그대로 기준이 된다.
+.card {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  @include ty(t4, medium, true);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + #{$space-4});
+  padding: $space-3 $space-6;
+  border-radius: $radius-pill;
+  white-space: nowrap;
+  background: var(--color-font-base);
+  color: var(--color-bg-surface);
+  animation: guide-in 0.4s ease-out both;
+}
+
+// 손끝이 왼쪽 위를 향한 그림이다. 반시계로 90° 돌리면 왼쪽 아래를 짚는다
+// (시계로 돌리면 오른쪽 위로 간다). 거울 반전과 달리 손 모양이 그대로라
+// 자연스럽다. 카드 바로 위 슬라이더 줄에 얹는다 — 내비 상자 밖으로
+// 내보내면 화면 밖으로 삐져나가 페이지에 스크롤이 생긴다.
+.pointer {
+  position: absolute;
+  top: 2px;
+  left: 58%;
+  width: 64px;
+  height: 64px;
+  rotate: -90deg;
+}
+
+// ── 바닥 시범 ─────────────────────────────────────────────
+// 3D 바닥의 한 점에 붙는다. drei `Html` 은 그 점에 상자의 왼쪽 위를 맞추므로,
+// 손끝(그림의 왼쪽 위 18%·25%)이 점에 닿게 상자를 그만큼 끌어 올린다.
+// 바닥 시범은 클릭을 하나도 받지 않는다. 손가락이나 말풍선 위를 눌러도
+// 그 아래 바닥이 받아야 "눌러 보세요" 가 거짓말이 되지 않는다.
+.passThrough {
+  pointer-events: none;
+}
+
+.ground {
+  position: relative;
+  translate: -18% -25%;
+  pointer-events: none;
+}
+
+.groundHand {
+  display: block;
+  width: 56px;
+  height: 56px;
+  animation: ground-tap 1.6s ease-in-out infinite;
+}
+
+.groundLabel {
+  @include ty(t4, medium, true);
+  position: absolute;
+  top: 40px;
+  left: 54px;
+  padding: $space-3 $space-6;
+  border-radius: $radius-pill;
+  white-space: nowrap;
+  background: var(--color-font-base);
+  color: var(--color-bg-surface);
+  animation: guide-in 0.4s ease-out both;
+}
+
+// ── 손 움직임 ─────────────────────────────────────────────
+// 손이 멈춰 있으면 장식으로 읽힌다. 어떤 동작인지 몸으로 보여 줘야 한다.
+.hand[data-gesture="pinch"] {
+  animation: pinch 1.6s ease-in-out infinite;
+}
+
+.hand[data-gesture="tap"] {
+  animation: tap 1.2s ease-in-out infinite;
+}
+
+// 돌린 손은 누르는 방향도 다르다. 같은 `tap` 을 쓰면 카드에서 멀어지며 누른다.
+.pointer {
+  animation: tap-down 1.2s ease-in-out infinite;
+}
+
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes pinch {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 0.88;
+  }
+}
+
+@keyframes tap {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  45% {
+    translate: -4px -4px;
+    scale: 0.92;
+  }
+}
+
+@keyframes tap-down {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  45% {
+    translate: -4px 4px;
+    scale: 0.92;
+  }
+}
+
+// 손끝 쪽(왼쪽 위)으로 다가가며 누른다. 12% 지점이 닿는 순간이고,
+// `TouchRipple` 은 그 순간(1.6s × 0.12)에 맞춰 퍼진다.
+@keyframes ground-tap {
+  0%,
+  30%,
+  100% {
+    translate: 6px 6px;
+    scale: 1;
+  }
+  12% {
+    translate: 0 0;
+    scale: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint,
+  .bubble,
+  .hand,
+  .pointer,
+  .groundHand,
+  .groundLabel {
+    animation: none;
+  }
+}
+
+// ── 기기별 문구 ───────────────────────────────────────────
+// 기본은 손가락이다. 마우스로 가리키는 기기에서만 "휠" 문구로 바꾼다.
+// 폰에는 휠이 없어서 거꾸로 두면 없는 걸 하라고 시키게 된다.
+.onMouse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .onTouch {
+    display: none;
+  }
+
+  .onMouse {
+    display: inline;
+  }
+}

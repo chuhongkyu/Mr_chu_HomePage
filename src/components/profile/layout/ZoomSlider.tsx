@@ -84,6 +84,8 @@ const Glyph = ({ icon }: { icon: ProjectIcon }) => {
         width={ICON_SIZE}
         height={ICON_SIZE}
         className={styles.image}
+        // 손잡이를 끌다 그림을 집으면 끌기 대신 그림이 딸려 나온다.
+        draggable={false}
       />
     );
   }

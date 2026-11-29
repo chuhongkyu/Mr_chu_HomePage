@@ -1,6 +1,7 @@
 "use client";
 
 import SceneNavLink from "@/components/profile/layout/SceneNavLink";
+import { CardHint } from "@/components/profile/layout/ViewGuide";
 import ZoomSlider from "@/components/profile/layout/ZoomSlider";
 import { useCurrentProject } from "@/components/profile/store/useSceneStore";
 
@@ -25,6 +26,7 @@ export const SceneNav = ({ onOpenLink }: SceneNavProps) => {
     <nav className={styles.nav} aria-label="씬 이동">
       <ZoomSlider />
       <SceneNavLink project={project} onClick={onOpenLink} />
+      <CardHint />
     </nav>
   );
 };

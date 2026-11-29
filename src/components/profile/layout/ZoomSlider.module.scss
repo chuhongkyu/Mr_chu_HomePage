@@ -101,3 +101,12 @@
   height: 18px;
   object-fit: contain;
 }
+
+// 마우스로 누른 뒤 남는 포커스 테두리는 끈다. 키보드로 옮겨 다닐 때의
+// 테두리(:focus-visible)는 남긴다 — 없으면 지금 어디 있는지 모른다.
+.step,
+.stop {
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
