@@ -39,7 +39,7 @@ export type TouchRippleProps = {
  */
 export const TouchRipple = ({
   position,
-  radius = 7,
+  radius = 6,
   color = "#22c1c3",
   loop,
   offset = 0,
@@ -54,8 +54,8 @@ export const TouchRipple = ({
   // 링이 가늘면 선화의 선과 섞여 안 보인다. 그림 속 어떤 선보다 굵게 둔다.
   const geometry = useMemo(
     () => ({
-      dot: new THREE.CircleGeometry(radius * 0.26, 32),
-      ring: new THREE.RingGeometry(radius * 0.74, radius, 48),
+      dot: new THREE.CircleGeometry(radius * 0.22, 32),
+      ring: new THREE.RingGeometry(radius * 0.8, radius, 48),
     }),
     [radius]
   );
