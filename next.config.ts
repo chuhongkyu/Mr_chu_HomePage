@@ -9,6 +9,17 @@ const nextConfig: NextConfig = {
   // 덮어써서 돌던 서버가 죽는다. (app-paths-manifest.json ENOENT)
   distDir: process.env.NEXT_DIST_DIR || ".next",
 
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "mr-chu-home-page.vercel.app" }],
+        destination: "https://www.mrchu.art/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   experimental: {
     turbo: {
       rules: {
