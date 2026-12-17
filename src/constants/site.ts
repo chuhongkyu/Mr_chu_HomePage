@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 /**
  * 사이트 정본 주소.
  *
@@ -53,3 +55,28 @@ export const HOME_DESCRIPTION =
 
 /** 절대 URL 로 만든다. OG 이미지와 canonical 은 상대경로를 쓰면 안 된다. */
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
+
+type PageImage = { url: string; width: number; height: number; alt: string };
+
+export const pageMetadata = ({
+  title,
+  description,
+  path,
+  image = OG_IMAGE,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  image?: PageImage;
+}): Metadata => ({
+  title,
+  description,
+  alternates: { canonical: path },
+  openGraph: { title, description, url: path, images: [image] },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [image.url],
+  },
+});

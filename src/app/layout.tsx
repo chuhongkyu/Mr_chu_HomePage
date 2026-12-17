@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   // 상대경로 이미지와 canonical 이 절대 URL 로 풀리는 기준이다.
   // 없으면 Next 가 localhost 로 채워 넣는다(빌드가 경고한다).
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: "/" },
   title: {
     default: HOME_TITLE,
     // 하위 페이지가 제 이름만 적으면 뒤가 자동으로 붙는다.

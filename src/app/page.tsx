@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 
 import {
   absoluteUrl,
@@ -17,6 +18,10 @@ import {
  * `display: none` 이나 `visibility: hidden` 은 읽는 쪽에서도 지워 버리므로
  * 1px 상자에 잘라 넣는 방식을 쓴다.
  */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 const READER_ONLY: CSSProperties = {
   position: "absolute",
   width: 1,
