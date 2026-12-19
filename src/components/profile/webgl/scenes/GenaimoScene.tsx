@@ -205,7 +205,7 @@ const DEMO_POINT: [number, number, number] = [6.5, 0, 21.2];
 /** 들어오자마자 띄우면 진입 연출(생각하는 동작)과 겹친다. */
 const SHOWCASE: { position: [number, number, number]; motion: MotionName }[] = [
   { position: [26.9, 0, 11.1], motion: "brush" },
-  { position: [34.4, 0, 14.2], motion: "angry" },
+  { position: [35.8, 0, 12.8], motion: "angry" },
   { position: [34.8, 0, 2.6], motion: "thinking" },
 ];
 
