@@ -88,3 +88,12 @@
 .contentFlush {
   padding: 16px 4px;
 }
+
+.contentUnderHeader {
+  padding-top: 0;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

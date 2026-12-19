@@ -100,7 +100,7 @@ const BottomSheet = ({
         {header && <div className={styles.header}>{header}</div>}
 
         <div
-          className={`${styles.content} ${flush ? styles.contentFlush : ""}`}
+          className={`${styles.content} ${flush ? styles.contentFlush : ""} ${header ? styles.contentUnderHeader : ""}`}
         >
           {children}
         </div>
