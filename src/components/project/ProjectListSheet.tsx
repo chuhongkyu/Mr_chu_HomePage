@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
 import { IList } from "@/components/common/window/searchFrom/SearchType";
+import BottomSheet from "@/components/profile/common/BottomSheet";
 import { usePostViewStore } from "@/components/profile/store/usePostViewStore";
 
 import styles from "@/components/project/ProjectListSheet.module.scss";
 
-const ProjectListSheet = () => {
+const ProjectListSheet = ({ onClose }: { onClose: () => void }) => {
   const [projects, setProjects] = useState<IList[]>([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
@@ -26,14 +27,19 @@ const ProjectListSheet = () => {
   }, []);
 
   return (
-    <div>
-      <div className={styles.header}>
-        <h2 className={styles.title}>Projects</h2>
-        <p className={styles.subtitle}>
-          {loading ? "" : `${projects.length}개 프로젝트`}
-        </p>
-      </div>
-
+    <BottomSheet
+      isOpen={true}
+      onClose={onClose}
+      variant="half"
+      header={
+        <div className={styles.header}>
+          <h2 className={styles.title}>Projects</h2>
+          <p className={styles.subtitle}>
+            {loading ? "" : `${projects.length}개 프로젝트`}
+          </p>
+        </div>
+      }
+    >
       {loading ? (
         <div className={styles.loading}>
           {Array.from({ length: 5 }).map((_, i) => (
@@ -66,7 +72,7 @@ const ProjectListSheet = () => {
           ))}
         </ul>
       )}
-    </div>
+    </BottomSheet>
   );
 };
 

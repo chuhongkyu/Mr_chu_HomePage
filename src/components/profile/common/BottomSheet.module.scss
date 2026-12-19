@@ -69,6 +69,11 @@
   z-index: $layer-sheet-close;
 }
 
+.header {
+  flex-shrink: 0;
+  padding: 4px 16px 0;
+}
+
 .content {
   flex: 1;
   overflow-y: auto;

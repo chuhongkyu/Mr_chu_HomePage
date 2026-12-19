@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate,motion, useDragControls, useMotionValue } from "motion/react";
+import { animate, motion, useDragControls, useMotionValue } from "motion/react";
 
 import CloseButton from "@/components/profile/common/CloseButton";
 
@@ -11,6 +11,7 @@ type Props = {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  header?: React.ReactNode;
   variant?: "full" | "half";
   showCloseButton?: boolean;
   /**
@@ -26,6 +27,7 @@ const BottomSheet = ({
   isOpen,
   onClose,
   children,
+  header,
   variant = "full",
   showCloseButton = false,
   flush = false,
@@ -94,6 +96,8 @@ const BottomSheet = ({
         {showCloseButton && (
           <CloseButton className={styles.closeBtn} onClick={closeSheet} />
         )}
+
+        {header && <div className={styles.header}>{header}</div>}
 
         <div
           className={`${styles.content} ${flush ? styles.contentFlush : ""}`}
