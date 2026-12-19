@@ -203,6 +203,14 @@ const ANGRY_EVERY = 5;
 const DEMO_POINT: [number, number, number] = [6.5, 0, 21.2];
 
 /** 들어오자마자 띄우면 진입 연출(생각하는 동작)과 겹친다. */
+const SHOWCASE: { position: [number, number, number]; motion: MotionName }[] = [
+  { position: [26.9, 0, 11.1], motion: "brush" },
+  { position: [37.6, 0, 10.6], motion: "jump" },
+  { position: [38.8, 0, -2.4], motion: "thinking" },
+];
+
+const FACE_CAMERA = Math.PI / 4;
+
 const DEMO_DELAY_MS = 1200;
 
 /** 손끝이 닿는 순간. `ground-tap` 키프레임의 12% 지점이다. */
@@ -525,6 +533,17 @@ export const GenaimoScene = () => {
           scale={STICKMAN_SCALE}
         />
       </group>
+
+      {SHOWCASE.map(({ position, motion: shown }) => (
+        <group key={shown} position={position} rotation-y={FACE_CAMERA}>
+          <MotionCharacter
+            motion={shown}
+            scale={STICKMAN_SCALE}
+            effects={false}
+            repeat
+          />
+        </group>
+      ))}
 
       {/* 선은 캐릭터 발밑에서 출발한다. */}
       {/* {PLATFORMS.map(

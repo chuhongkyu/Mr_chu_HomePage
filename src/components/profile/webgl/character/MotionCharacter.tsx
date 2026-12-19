@@ -82,6 +82,7 @@ export type MotionCharacterProps = {
   outlineWidth?: number;
   /** 동작에 딸린 이펙트를 함께 그릴지. */
   effects?: boolean;
+  repeat?: boolean;
 };
 
 /**
@@ -102,6 +103,7 @@ export const MotionCharacter = ({
   scale = 0.02,
   outlineWidth = 0.005,
   effects = true,
+  repeat = false,
 }: MotionCharacterProps) => {
   const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(STICKMAN_MODEL_PATH);
@@ -131,7 +133,7 @@ export const MotionCharacter = ({
     const action = actions[motion];
     if (!action) return;
 
-    if (PLAY_ONCE[motion]) {
+    if (PLAY_ONCE[motion] && !repeat) {
       action.setLoop(THREE.LoopOnce, 1);
       action.clampWhenFinished = true;
     } else {
@@ -143,7 +145,7 @@ export const MotionCharacter = ({
     return () => {
       action.fadeOut(FADE);
     };
-  }, [actions, motion]);
+  }, [actions, motion, repeat]);
 
   // 위 효과 뒤에 걸어야 한다. `reset()` 이 배속을 1 로 되돌리기 때문이다.
   useEffect(() => {
