@@ -543,6 +543,7 @@ export const GenaimoScene = () => {
           <MotionCharacter
             motion={shown}
             color={SHOWCASE_COLOR}
+            glow={0.55}
             scale={STICKMAN_SCALE}
             effects={false}
             repeat

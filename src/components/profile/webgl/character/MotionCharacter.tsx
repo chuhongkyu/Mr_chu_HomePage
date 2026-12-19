@@ -1,6 +1,6 @@
-import React, { Suspense, useEffect, useMemo, useRef } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useAnimations, useGLTF } from "@react-three/drei";
-import { useGraph } from "@react-three/fiber";
+import { useFrame, useGraph } from "@react-three/fiber";
 import * as THREE from "three";
 import { SkeletonUtils } from "three-stdlib";
 
@@ -83,6 +83,7 @@ export type MotionCharacterProps = {
   /** 동작에 딸린 이펙트를 함께 그릴지. */
   effects?: boolean;
   repeat?: boolean;
+  glow?: number;
 };
 
 /**
@@ -104,6 +105,7 @@ export const MotionCharacter = ({
   outlineWidth = 0.005,
   effects = true,
   repeat = false,
+  glow = 0,
 }: MotionCharacterProps) => {
   const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(STICKMAN_MODEL_PATH);
@@ -113,10 +115,16 @@ export const MotionCharacter = ({
   const { nodes } = useGraph(clone) as unknown as StickmanNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  const toonMaterial = useMemo(
-    () => new THREE.MeshToonMaterial({ color: new THREE.Color(color) }),
-    [color]
+  const [toonMaterial] = useState(
+    () => new THREE.MeshToonMaterial({ color: new THREE.Color(color) })
   );
+  const targetColor = useMemo(() => new THREE.Color(color), [color]);
+
+  useFrame((_, delta) => {
+    toonMaterial.color.lerp(targetColor, 1 - Math.exp(-10 * delta));
+    toonMaterial.emissive.copy(toonMaterial.color);
+    toonMaterial.emissiveIntensity = glow;
+  });
 
   const outlineMaterial = useMemo(
     () =>
