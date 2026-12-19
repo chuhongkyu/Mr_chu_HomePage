@@ -35,7 +35,7 @@ import {
   drawLabel,
   type LabelTexture,
 } from "@/components/profile/webgl/common/canvasText";
-import TouchRipple from "@/components/profile/webgl/common/TouchRipple";
+import InkSplash from "@/components/profile/webgl/common/InkSplash";
 import ExportTrace from "@/components/profile/webgl/object/ExportTrace";
 import FlightPath from "@/components/profile/webgl/object/FlightPath";
 import { color, layer } from "@/style/tokens.generated";
@@ -496,7 +496,7 @@ export const GenaimoScene = () => {
       </mesh>
 
       {ripples.map((ripple) => (
-        <TouchRipple
+        <InkSplash
           key={ripple.id}
           position={ripple.at}
           onDone={() =>
@@ -508,7 +508,7 @@ export const GenaimoScene = () => {
       {/* 처음 온 사람에게 바닥을 눌러 보라고 시범을 보인다. 직접 누르면 사라진다. */}
       {demoReady && (
         <>
-          <TouchRipple
+          <InkSplash
             position={DEMO_POINT}
             loop={GROUND_TAP_PERIOD}
             offset={DEMO_RIPPLE_OFFSET}
