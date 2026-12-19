@@ -8,7 +8,7 @@ import ProjectListSheet from "@/components/project/ProjectListSheet";
 const ProjectPage = () => {
   const router = useRouter();
   return (
-    <BottomSheet isOpen={true} onClose={() => router.push("/")}>
+    <BottomSheet isOpen={true} onClose={() => router.push("/")} variant="half">
       <ProjectListSheet />
     </BottomSheet>
   );
