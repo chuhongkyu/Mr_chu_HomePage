@@ -190,7 +190,7 @@ dev 에 직접 커밋  →  쌓이면  →  dev → main Release PR
 - [ ] 미션 클리어 → 씨앗이 꽃으로 자라는 연출
 - [ ] `Player` (SkinnedMesh + 애니메이션) 스토리 — `animation` prop 표준화 필요.
       캐릭터는 ailive 케이스 전용이라 첫 장면(`Scene.tsx`)에서는 빠져 있다
-- [ ] `Islands`, `InkStrokes`, `FlightPath` 승격
+- [ ] `Islands`, `InkStrokes` 승격
 - [ ] `scale` / `rotation` / `animation` props 네이밍 통일
 
 ```tsx
