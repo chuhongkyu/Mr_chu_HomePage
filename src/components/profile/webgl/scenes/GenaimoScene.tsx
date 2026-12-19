@@ -41,6 +41,8 @@ import ExportTrace from "@/components/profile/webgl/object/ExportTrace";
 import { color, layer } from "@/style/tokens.generated";
 import { track } from "@/utils/analytics";
 
+import styles from "@/components/profile/webgl/scenes/GenaimoScene.module.scss";
+
 /**
  * 씬 전체를 카메라 쪽으로 당기는 양(월드 단위).
  *
@@ -230,7 +232,7 @@ const HIT_WIDTH = 5;
  * 유닛이 약 62px 이므로 0.68 이 42px 쯤이다. 화면이 커지면 글씨도 같이 커진다.
  */
 const LABEL_SIZE = 0.56;
-const LABEL_LOCAL: [number, number, number] = [24.5, 12, -20];
+const LABEL_LOCAL: [number, number, number] = [24.5, 11.5, -20];
 
 /**
  * 글씨가 놓인 면의 방향. 빌보드로 카메라를 따라 돌리지 않는다.
@@ -548,6 +550,14 @@ export const GenaimoScene = () => {
             effects={false}
             repeat
           />
+          <Html
+            center
+            zIndexRange={[layer["scene-html"], 0]}
+            wrapperClass={styles.passThrough}
+            style={{ pointerEvents: "none" }}
+          >
+            <span className={styles.tag}>{shown}</span>
+          </Html>
         </group>
       ))}
 

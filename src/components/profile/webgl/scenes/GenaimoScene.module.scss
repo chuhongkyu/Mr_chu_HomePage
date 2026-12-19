@@ -1,0 +1,19 @@
+@use "system" as *;
+
+.passThrough {
+  pointer-events: none;
+}
+
+.tag {
+  @include ty(t3, medium, true);
+  display: inline-block;
+  translate: 0 18px;
+  padding: 2px 8px;
+  border: 1px solid $color-alpha-black-10;
+  border-radius: $radius-pill;
+  background: $color-gray-0;
+  color: $color-gray-900;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
