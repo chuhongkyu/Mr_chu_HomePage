@@ -205,8 +205,8 @@ const DEMO_POINT: [number, number, number] = [6.5, 0, 21.2];
 /** 들어오자마자 띄우면 진입 연출(생각하는 동작)과 겹친다. */
 const SHOWCASE: { position: [number, number, number]; motion: MotionName }[] = [
   { position: [26.9, 0, 11.1], motion: "brush" },
-  { position: [36.8, 0, 11.8], motion: "angry" },
-  { position: [37.2, 0, 0.2], motion: "thinking" },
+  { position: [34.4, 0, 14.2], motion: "angry" },
+  { position: [34.8, 0, 2.6], motion: "thinking" },
 ];
 
 const FACE_CAMERA = Math.PI / 4;
