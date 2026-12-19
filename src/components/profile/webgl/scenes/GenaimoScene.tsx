@@ -35,11 +35,13 @@ import {
   drawLabel,
   type LabelTexture,
 } from "@/components/profile/webgl/common/canvasText";
-import TouchRipple from "@/components/profile/webgl/common/TouchRipple";
+import FakeShadow from "@/components/profile/webgl/common/FakeShadow";
+import InkSplash from "@/components/profile/webgl/common/InkSplash";
 import ExportTrace from "@/components/profile/webgl/object/ExportTrace";
-import FlightPath from "@/components/profile/webgl/object/FlightPath";
 import { color, layer } from "@/style/tokens.generated";
 import { track } from "@/utils/analytics";
+
+import styles from "@/components/profile/webgl/scenes/GenaimoScene.module.scss";
 
 /**
  * 씬 전체를 카메라 쪽으로 당기는 양(월드 단위).
@@ -204,6 +206,15 @@ const ANGRY_EVERY = 5;
 const DEMO_POINT: [number, number, number] = [6.5, 0, 21.2];
 
 /** 들어오자마자 띄우면 진입 연출(생각하는 동작)과 겹친다. */
+const SHOWCASE: { position: [number, number, number]; motion: MotionName }[] = [
+  { position: [26.9, 0, 11.1], motion: "brush" },
+  { position: [35.8, 0, 12.8], motion: "angry" },
+  { position: [34.8, 0, 2.6], motion: "thinking" },
+];
+
+const SHOWCASE_FACING = 0;
+const SHOWCASE_COLOR = "#F08A3C";
+
 const DEMO_DELAY_MS = 1200;
 
 /** 손끝이 닿는 순간. `ground-tap` 키프레임의 12% 지점이다. */
@@ -221,7 +232,7 @@ const HIT_WIDTH = 5;
  * 유닛이 약 62px 이므로 0.68 이 42px 쯤이다. 화면이 커지면 글씨도 같이 커진다.
  */
 const LABEL_SIZE = 0.56;
-const LABEL_LOCAL: [number, number, number] = [24.5, 12, -20];
+const LABEL_LOCAL: [number, number, number] = [24.5, 11.5, -20];
 
 /**
  * 글씨가 놓인 면의 방향. 빌보드로 카메라를 따라 돌리지 않는다.
@@ -311,22 +322,6 @@ const BLOCKERS = DAANGN_COLLIDERS.map(({ position, size }) => ({
 
 const blocked = (x: number, z: number) =>
   BLOCKERS.some((b) => Math.abs(x - b.x) < b.hx && Math.abs(z - b.z) < b.hz);
-
-/**
- * 종이비행기가 도는 길. 캐릭터 발밑이 원점.
- *
- * 반지름 18 이 상한이다. 기울어진 카메라라 원이 커지면 화면 세로로도 번지는데,
- * 담기는 세로가 36 으로 고정(화면비와 무관)이라 그 이상은 고리 위가 잘린다.
- * 더 키우려면 비행 높이를 낮춰라. 높이 1 당 세로 0.74 가 는다.
- */
-const FLIGHT_POINTS = [
-  [18, 7, 0],
-  [9, 8.5, -15.6],
-  [-9, 7.5, -15.6],
-  [-18, 9, 0],
-  [-9, 8, 15.6],
-  [9, 7, 15.6],
-] as const;
 
 const TRACE_DELAY = 0.5;
 const TRACE_STAGGER = 0.12;
@@ -463,7 +458,6 @@ export const GenaimoScene = () => {
     rig.current.visible = grown > 0.001;
   });
 
-  const cleared = useSceneClearStore((s) => s.cleared[SCENE_ID] ?? false);
   const toggle = useSceneClearStore((s) => s.toggle);
 
   /**
@@ -496,7 +490,7 @@ export const GenaimoScene = () => {
       </mesh>
 
       {ripples.map((ripple) => (
-        <TouchRipple
+        <InkSplash
           key={ripple.id}
           position={ripple.at}
           onDone={() =>
@@ -508,7 +502,7 @@ export const GenaimoScene = () => {
       {/* 처음 온 사람에게 바닥을 눌러 보라고 시범을 보인다. 직접 누르면 사라진다. */}
       {demoReady && (
         <>
-          <TouchRipple
+          <InkSplash
             position={DEMO_POINT}
             loop={GROUND_TAP_PERIOD}
             offset={DEMO_RIPPLE_OFFSET}
@@ -536,6 +530,7 @@ export const GenaimoScene = () => {
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
 
+        <FakeShadow />
         <MotionCharacter
           motion={motion}
           color={MOTION_COLOR[motion]}
@@ -543,6 +538,30 @@ export const GenaimoScene = () => {
           scale={STICKMAN_SCALE}
         />
       </group>
+
+      {SHOWCASE.map(({ position, motion: shown }) => (
+        <group key={shown} position={position} rotation-y={SHOWCASE_FACING}>
+          <FakeShadow />
+          <MotionCharacter
+            motion={shown}
+            color={SHOWCASE_COLOR}
+            glow={0.55}
+            scale={STICKMAN_SCALE}
+            effects={false}
+            repeat
+          />
+          {currentId === SCENE_ID && (
+            <Html
+              center
+              zIndexRange={[layer["scene-html"], 0]}
+              wrapperClass={styles.passThrough}
+              style={{ pointerEvents: "none" }}
+            >
+              <span className={styles.tag}>{shown}</span>
+            </Html>
+          )}
+        </group>
+      ))}
 
       {/* 선은 캐릭터 발밑에서 출발한다. */}
       {/* {PLATFORMS.map(
@@ -573,8 +592,6 @@ export const GenaimoScene = () => {
           rotation={LABEL_ROTATION}
         />
       </group>
-
-      <FlightPath points={FLIGHT_POINTS} active={cleared} />
     </group>
   );
 };

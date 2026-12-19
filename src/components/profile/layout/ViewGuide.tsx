@@ -152,7 +152,7 @@ export const CardHint = () => {
  * 바닥을 톡톡 누르는 손가락. 3D 씬 안의 `Html` 에 얹어 바닥 한 점에 붙인다.
  *
  * 손끝이 그림의 왼쪽 위라, 그 점이 바닥에 닿도록 상자를 그만큼 끌어 올린다.
- * 누르는 박자는 `TouchRipple` 의 `loop` 와 같아야 물결이 손끝에서 퍼진다.
+ * 누르는 박자는 `InkSplash` 의 `loop` 와 같아야 물결이 손끝에서 퍼진다.
  */
 export const GroundFinger = () => (
   <div className={styles.ground} aria-hidden>

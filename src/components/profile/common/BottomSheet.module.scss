@@ -69,6 +69,11 @@
   z-index: $layer-sheet-close;
 }
 
+.header {
+  flex-shrink: 0;
+  padding: 4px 16px 12px;
+}
+
 .content {
   flex: 1;
   overflow-y: auto;
@@ -82,4 +87,13 @@
 // min(16px, 8vw) 를 넣으므로 여기서 16px 을 더 주면 합쳐 32px 이 된다.
 .contentFlush {
   padding: 16px 4px;
+}
+
+.contentUnderHeader {
+  padding-top: 0;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

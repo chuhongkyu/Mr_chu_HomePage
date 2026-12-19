@@ -1,6 +1,6 @@
-import React, { Suspense, useEffect, useMemo, useRef } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useAnimations, useGLTF } from "@react-three/drei";
-import { useGraph } from "@react-three/fiber";
+import { useFrame, useGraph } from "@react-three/fiber";
 import * as THREE from "three";
 import { SkeletonUtils } from "three-stdlib";
 
@@ -82,6 +82,8 @@ export type MotionCharacterProps = {
   outlineWidth?: number;
   /** 동작에 딸린 이펙트를 함께 그릴지. */
   effects?: boolean;
+  repeat?: boolean;
+  glow?: number;
 };
 
 /**
@@ -102,6 +104,8 @@ export const MotionCharacter = ({
   scale = 0.02,
   outlineWidth = 0.005,
   effects = true,
+  repeat = false,
+  glow = 0,
 }: MotionCharacterProps) => {
   const group = useRef<THREE.Group>(null);
   const { scene, animations } = useGLTF(STICKMAN_MODEL_PATH);
@@ -111,10 +115,16 @@ export const MotionCharacter = ({
   const { nodes } = useGraph(clone) as unknown as StickmanNodes;
   const { actions, mixer } = useAnimations(animations, group);
 
-  const toonMaterial = useMemo(
-    () => new THREE.MeshToonMaterial({ color: new THREE.Color(color) }),
-    [color]
+  const [toonMaterial] = useState(
+    () => new THREE.MeshToonMaterial({ color: new THREE.Color(color) })
   );
+  const targetColor = useMemo(() => new THREE.Color(color), [color]);
+
+  useFrame((_, delta) => {
+    toonMaterial.color.lerp(targetColor, 1 - Math.exp(-10 * delta));
+    toonMaterial.emissive.copy(toonMaterial.color);
+    toonMaterial.emissiveIntensity = glow;
+  });
 
   const outlineMaterial = useMemo(
     () =>
@@ -131,7 +141,7 @@ export const MotionCharacter = ({
     const action = actions[motion];
     if (!action) return;
 
-    if (PLAY_ONCE[motion]) {
+    if (PLAY_ONCE[motion] && !repeat) {
       action.setLoop(THREE.LoopOnce, 1);
       action.clampWhenFinished = true;
     } else {
@@ -143,7 +153,7 @@ export const MotionCharacter = ({
     return () => {
       action.fadeOut(FADE);
     };
-  }, [actions, motion]);
+  }, [actions, motion, repeat]);
 
   // 위 효과 뒤에 걸어야 한다. `reset()` 이 배속을 1 로 되돌리기 때문이다.
   useEffect(() => {
