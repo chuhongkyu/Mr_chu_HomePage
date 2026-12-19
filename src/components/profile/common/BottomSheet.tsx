@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate,motion, useDragControls, useMotionValue } from "motion/react";
+import { animate, motion, useDragControls, useMotionValue } from "motion/react";
 
 import CloseButton from "@/components/profile/common/CloseButton";
 
@@ -11,7 +11,7 @@ type Props = {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
-  variant?: "full" | "half";
+  variant?: "full" | "tall" | "half";
   showCloseButton?: boolean;
   /**
    * 안쪽 콘텐츠가 이미 자기 좌우 여백을 갖는지. 켜면 시트가 좌우를 거의
@@ -75,7 +75,13 @@ const BottomSheet = ({
       />
 
       <motion.div
-        className={variant === "half" ? styles.sheetHalf : styles.sheet}
+        className={
+          variant === "half"
+            ? styles.sheetHalf
+            : variant === "tall"
+              ? `${styles.sheet} ${styles.sheetTall}`
+              : styles.sheet
+        }
         style={{ y }}
         drag="y"
         dragControls={dragControls}

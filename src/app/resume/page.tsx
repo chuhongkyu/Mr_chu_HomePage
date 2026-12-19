@@ -8,7 +8,7 @@ import CareerContainer from "@/components/resume/CareerContainer";
 const ResumePage = () => {
   const router = useRouter();
   return (
-    <BottomSheet isOpen={true} onClose={() => router.push("/")}>
+    <BottomSheet isOpen={true} onClose={() => router.push("/")} variant="tall">
       <CareerContainer />
     </BottomSheet>
   );
