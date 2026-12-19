@@ -8,7 +8,7 @@ import BottomSheet from "@/components/profile/common/BottomSheet";
 export default function AboutModal() {
   const router = useRouter();
   return (
-    <BottomSheet isOpen={true} onClose={() => router.back()} variant="tall">
+    <BottomSheet isOpen={true} onClose={() => router.back()}>
       <AboutContainer />
     </BottomSheet>
   );

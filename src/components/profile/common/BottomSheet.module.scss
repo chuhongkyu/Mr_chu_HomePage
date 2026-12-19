@@ -22,14 +22,6 @@
   border-top-left-radius: 18px;
 }
 
-@media (max-width: 768px) {
-  .sheetTall {
-    top: auto;
-    height: 85vh;
-    height: 85dvh;
-  }
-}
-
 .sheetHalf {
   max-width: $max-width;
   margin: 0 auto;

@@ -8,7 +8,7 @@ import CareerContainer from "@/components/resume/CareerContainer";
 export default function ResumeModal() {
   const router = useRouter();
   return (
-    <BottomSheet isOpen={true} onClose={() => router.back()} variant="tall">
+    <BottomSheet isOpen={true} onClose={() => router.back()}>
       <CareerContainer />
     </BottomSheet>
   );

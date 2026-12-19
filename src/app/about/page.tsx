@@ -8,7 +8,7 @@ import BottomSheet from "@/components/profile/common/BottomSheet";
 const AboutPage = () => {
   const router = useRouter();
   return (
-    <BottomSheet isOpen={true} onClose={() => router.push("/")} variant="tall">
+    <BottomSheet isOpen={true} onClose={() => router.push("/")}>
       <AboutContainer />
     </BottomSheet>
   );
