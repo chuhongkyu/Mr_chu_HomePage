@@ -35,6 +35,7 @@ import {
   drawLabel,
   type LabelTexture,
 } from "@/components/profile/webgl/common/canvasText";
+import FakeShadow from "@/components/profile/webgl/common/FakeShadow";
 import InkSplash from "@/components/profile/webgl/common/InkSplash";
 import ExportTrace from "@/components/profile/webgl/object/ExportTrace";
 import { color, layer } from "@/style/tokens.generated";
@@ -209,7 +210,8 @@ const SHOWCASE: { position: [number, number, number]; motion: MotionName }[] = [
   { position: [34.8, 0, 2.6], motion: "thinking" },
 ];
 
-const FACE_CAMERA = Math.PI / 4;
+const SHOWCASE_FACING = 0;
+const SHOWCASE_COLOR = "#F08A3C";
 
 const DEMO_DELAY_MS = 1200;
 
@@ -526,6 +528,7 @@ export const GenaimoScene = () => {
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
 
+        <FakeShadow />
         <MotionCharacter
           motion={motion}
           color={MOTION_COLOR[motion]}
@@ -535,9 +538,11 @@ export const GenaimoScene = () => {
       </group>
 
       {SHOWCASE.map(({ position, motion: shown }) => (
-        <group key={shown} position={position} rotation-y={FACE_CAMERA}>
+        <group key={shown} position={position} rotation-y={SHOWCASE_FACING}>
+          <FakeShadow />
           <MotionCharacter
             motion={shown}
+            color={SHOWCASE_COLOR}
             scale={STICKMAN_SCALE}
             effects={false}
             repeat
