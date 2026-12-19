@@ -550,14 +550,16 @@ export const GenaimoScene = () => {
             effects={false}
             repeat
           />
-          <Html
-            center
-            zIndexRange={[layer["scene-html"], 0]}
-            wrapperClass={styles.passThrough}
-            style={{ pointerEvents: "none" }}
-          >
-            <span className={styles.tag}>{shown}</span>
-          </Html>
+          {currentId === SCENE_ID && (
+            <Html
+              center
+              zIndexRange={[layer["scene-html"], 0]}
+              wrapperClass={styles.passThrough}
+              style={{ pointerEvents: "none" }}
+            >
+              <span className={styles.tag}>{shown}</span>
+            </Html>
+          )}
         </group>
       ))}
 
