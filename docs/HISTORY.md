@@ -1,3 +1,10 @@
+# 2026/12/27 백엔드 Vercel 이전
+
+- Koyeb 빌드가 계속 실패해서 백엔드를 Vercel 서버리스로 이전
+- https://mr-chu-homepage-back-end.vercel.app/api-docs/
+
+---
+
 # 🔄 2025/05/31 리팩토링
 배포 주소
 - https://mr-chu-home-page.vercel.app/
