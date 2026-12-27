@@ -17,7 +17,7 @@ const ProjectListSheet = ({ onClose }: { onClose: () => void }) => {
   const { viewed } = usePostViewStore();
 
   useEffect(() => {
-    fetch("https://developed-heath-mr-chu.koyeb.app/api/notion/projectList")
+    fetch("https://mr-chu-homepage-back-end.vercel.app/api/notion/projectList")
       .then((r) => r.json())
       .then((data) => {
         setProjects(data.project ?? []);

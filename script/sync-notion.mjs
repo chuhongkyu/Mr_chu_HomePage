@@ -1,7 +1,7 @@
 /**
  * Notion 콘텐츠 스냅샷.
  *
- *   koyeb pageIds → notion-client → src/generated/notion/<id>.json
+ *   vercel pageIds → notion-client → src/generated/notion/<id>.json
  *
  * 결과물은 커밋한다. 그래야 빌드도 런타임도 Notion 에 의존하지 않는다.
  *
@@ -21,7 +21,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 // 씬에서 글을 열 때는 라우트를 바꾸지 않고 이 JSON 만 받아온다.
 const OUT_DIR = path.join(ROOT, "public", "notion");
 const PAGE_IDS_URL =
-  "https://developed-heath-mr-chu.koyeb.app/api/notion/pageIds";
+  "https://mr-chu-homepage-back-end.vercel.app/api/notion/pageIds";
 const RETRIES = 3;
 
 const withRetry = async (label, fn) => {
