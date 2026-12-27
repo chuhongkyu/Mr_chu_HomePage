@@ -15,7 +15,7 @@ const getProjectList = async (
 ): Promise<ProjectListResponse | null> => {
   const [_key, debouncedValue] = context.queryKey as [string, string?];
 
-  let url = "https://developed-heath-mr-chu.koyeb.app/api/notion/projectList";
+  let url = "https://mr-chu-homepage-back-end.vercel.app/api/notion/projectList";
   if (debouncedValue) {
     url += `?keyword=${debouncedValue}`;
   }
